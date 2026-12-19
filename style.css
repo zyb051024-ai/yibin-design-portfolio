@@ -243,3 +243,39 @@ body:has(.profile:not([hidden])) #bg { mask-image:linear-gradient(90deg,#0004 32
 @media(prefers-reduced-motion:reduce) {
  .intro-actions a,.profile *,.profile-link span,.abilities span::after { transition:none; transform:none!important; }
 }
+
+/* Fifth project, with a direct play link separate from the case. */
+.portfolio-work > h2::after { order:1 }
+.book-link {order:2; color:#d4c3fc; font-size:13px; text-decoration:none; font-weight:400; letter-spacing:.02em; padding:8px 0; margin:-8px 0}
+.book-link:hover {color:white;text-decoration:underline}
+.sky-row {grid-column:1/-1;display:flex;gap:16px;align-items:center}
+.sky-row .sky-card {display:flex;align-items:center;flex:1;min-width:0;gap:clamp(16px,1.6vw,26px)}
+.sky-banner {flex:0 0 43%;height:clamp(80px,10.5vh,122px);border-radius:8px;display:grid;place-items:center;background:#70c5ed url('portfolio/assets/sky/sky.png') center 67% / 100% 155% no-repeat;overflow:hidden}
+.sky-banner img {width:24%;image-rendering:pixelated;filter:drop-shadow(0 5px 0 #21365944);transition:transform .3s}
+.sky-card:hover img {transform:translateY(-4px) rotate(-7deg)}
+.sky-card .portfolio-card-copy {display:flex; gap:8px; align-items:flex-start;padding:0}
+.sky-card .portfolio-arrow {font-size:17px;margin-left:-4px}
+.sky-play {display:flex;align-items:center;justify-content:center;min-height:42px;font-size:14px;text-decoration:none;color:#e4d9ff;border:1px solid #ac96d78c;padding:0 14px;border-radius:5px;background:#15121bbd;white-space:nowrap}
+.sky-play:hover {background:#e4d9ff;color:#141119}
+@media(min-width:761px) and (max-height:900px) {
+ .portfolio {padding-block:10px 26px}
+ .portfolio-projects {row-gap:clamp(12px,2.2vh,20px)}
+ .portfolio-work > h2 {margin-bottom:12px}
+ .portfolio .portfolio-card .showcase {max-height:calc(50svh - 208px);min-height:120px}
+ .portfolio-card-copy {padding-top:8px}
+ .abilities a {padding-block:14px}
+}
+@media(max-width:940px) {
+ .sky-banner {flex-basis:38%;height:74px}
+ .sky-card .portfolio-arrow {display:none}
+ .sky-row,.sky-row .sky-card {gap:12px}
+ .sky-play {font-size:13px;padding-inline:10px}
+}
+@media(max-width:420px) {
+ .sky-banner {flex-basis:33%;height:65px}
+ .sky-banner img {width:37%}
+ .sky-row,.sky-row .sky-card {gap:9px}
+ .sky-row .portfolio-card p {font-size:12px;letter-spacing:0}
+ .sky-play {padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){.sky-card:hover img{transform:none}}

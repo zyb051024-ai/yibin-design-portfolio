@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="云朵邮局是一款 30 秒像素游戏。从图标设计到操作回放，点击四个时间点查看每次收信和误触的即时反馈。"><title>云朵邮局 Sky Post · 郑亦滨作品集</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="axon-case.css"><link rel="stylesheet" href="sky-post.css"><link rel="icon" href="../assets/axon.svg" type="image/svg+xml"><script src="case-navigation.js" defer></script><script src="sky-post.js" defer></script>
+  <script>
+    // Browsers give local files separate origins. Keep ordinary page entrances there.
+    if (/^https?:$/.test(location.protocol)) {
+      const transitions = document.createElement('style');
+      transitions.media = '(prefers-reduced-motion: no-preference)';
+      transitions.textContent = '@view-transition { navigation: auto; }';
+      document.head.append(transitions);
+    }
+  </script>
+</head><body><a class="skip" href="#main">跳到正文</a><header class="top"><a class="identity" href="../index.html#work" aria-label="AXON 作品集首页"><img class="axon-mark" src="../assets/axon.svg" width="32" height="32" alt=""><strong>AXON</strong></a><nav aria-label="站点导航"><a href="../index.html#work">作品集</a><a href="../index.html#about">关于我</a><a class="resume-link" href="../assets/yibin-zheng-ui.pdf" download="郑亦滨-UI设计实习生-工业设计.pdf" aria-label="下载郑亦滨的 UI 设计实习简历（PDF）">下载简历 <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main" class="case post">
+  <section class="case-top">
+    <div class="case-copy" data-enter>
+      <a class="back" href="../index.html#work">← 作品目录</a>
+      <div class="project-id"><span>05 / 05</span>Sky Post　·　像素休闲游戏</div>
+      <h1>云朵邮局</h1>
+      <p class="case-lead">30 秒，30 封信。眼前的金信快消失了，一旁还飘着炸弹。怎样让玩家一眼看出该点什么，又能在失误后弄清发生了什么？</p>
+      <p class="credit">基于 gamelabz 的 Aim Trainer 改编，借助 AI 完成像素界面、交互开发与自动化测试。</p>
+      <div class="case-actions">
+        <a class="cta play-now" href="https://zyb051024-ai.github.io/sky-post/" target="_blank" rel="noopener">在线试玩 <span aria-hidden="true">↗</span></a>
+        <a class="textlink" href="#feedback">查看操作回放 ↓</a>
+      </div>
+    </div>
+    <div class="scene"><a href="https://zyb051024-ai.github.io/sky-post/" target="_blank" rel="noopener" aria-label="打开云朵邮局试玩页"><img width="1130" height="646" src="assets/sky/menu.png" alt="蓝天、邮局和风车之间飞过一封信，玩家可以随机出发或指定航线"></a></div>
+  </section>
+  <nav class="case-nav" aria-label="云朵邮局章节">
+    <a href="#targets">目标识别</a><a href="#feedback">操作回放</a><a href="#check">结果验证</a>
+    <a class="index-return" href="../index.html#work" aria-label="返回作品目录">← <span>目录</span></a><span class="reading" aria-hidden="true"></span>
+  </nav>
+  <section class="chapter post-grid" id="targets">
+    <div>
+      <h2>先看轮廓，再看时间</h2>
+      <p>信封和炸弹一起出现时，玩家来不及读说明。我把能收的目标都画成长方形，危险物留出圆形轮廓和冒火的引线。信封下的小横条逐渐缩短，快到期时变红。</p>
+      <ul class="icons">
+        <li><img src="assets/sky/mail.png" alt="红心封口"><span><strong>普通信</strong>收得越快，得分越高</span></li>
+        <li><img src="assets/sky/gold.png" alt="星形封口"><span><strong>金信</strong>当封得分翻倍</span></li>
+        <li><img src="assets/sky/bomb.png" alt="有引线的炸弹"><span><strong>炸弹</strong>误触扣 200 分，连击中断</span></li>
+      </ul>
+    </div>
+    <img class="frame" width="1366" height="768" src="assets/sky/play.png" alt="实机画面中金信下方的时间条还很长，普通信只剩一小段红色，炸弹没有时间条">
+  </section>
+  <section class="chapter" id="feedback">
+    <h2>连击是在哪一步断的？</h2>
+    <p>在航线 082601 的一次自动化测试里，前三秒有四次点击。选一个时间点，看看当时点到了什么，以及分数怎么变。</p>
+    <div class="review">
+      <img id="moment" class="frame" width="1366" height="768" src="assets/sky/event2-1366.png" alt="第 3 次点击碰到炸弹，分数降到 100">
+      <div class="log">
+        <div class="log-head"><span>点击时间</span><span>目标</span><span>得分变化</span></div>
+        <div role="group" aria-label="选择点击时间">
+          <button aria-pressed="false" data-note="第一封信出现 0.20 秒后被收走，得到 150 分。"><time>0.20 s</time><span>普通信</span><b>+150</b></button>
+          <button aria-pressed="false" data-note="第二封信也在 0.20 秒内收走，达成两连击，累计 300 分。"><time>1.60 s</time><span>普通信</span><b>+150</b></button>
+          <button aria-pressed="true" data-note="刚收完信就点到了炸弹。连击清零，分数从 300 降到 100。"><time>1.80 s</time><span>炸弹</span><b>−200</b></button>
+          <button aria-pressed="false" data-note="这次收的是金信，150 分翻倍成 300 分，累计 400 分。"><time>3.00 s</time><span>金信</span><b>+300</b></button>
+        </div>
+        <p aria-live="polite" id="note">刚收完信就点到了炸弹。连击清零，分数从 300 降到 100。</p>
+      </div>
+    </div>
+  </section>
+  <section class="chapter verification" id="check">
+    <div>
+      <h2>再飞一次，能复现这局吗？</h2>
+      <p>航线码固定了目标出现的时间和格子。玩家可以在结算页重看操作，也可以选择「再飞一次」，重新挑战这一局。</p>
+      <p>这组测试点击了四次，收了三封信，命中率为 75%。随后没有继续点击，剩下 27 封信记作漏接。结算、回放和导出战报重算都得到 400 分。</p>
+      <p class="credit">规则测试通过 13 项。浏览器验证使用 Edge 桌面与模拟触屏横竖屏，尚未覆盖手机真机。</p>
+      <div class="case-actions"><a class="cta" href="https://zyb051024-ai.github.io/sky-post/" target="_blank" rel="noopener">试试这条航线 ↗</a><a class="textlink" href="https://github.com/zyb051024-ai/sky-post" target="_blank" rel="noopener">源码与测试记录 ↗</a></div>
+      <p class="credit">在「航线挑战」输入 082601，即可使用同一组目标。</p>
+    </div>
+    <img class="result" src="assets/sky/results.png" width="390" height="844" loading="lazy" alt="游戏结算页，显示得分 400 分、命中率 75%、误触炸弹一次和操作回放入口">
+  </section>
+
+<a class="next" href="space.html"><span><small>下一件作品　/　01</small>先摆为敬</span><span aria-hidden="true">↗</span></a></main><footer><span>郑亦滨 / YIBIN ZHENG</span><a href="#main">回到顶部 ↑</a></footer></body></html>

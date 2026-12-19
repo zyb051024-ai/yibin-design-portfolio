@@ -1,0 +1,38 @@
+.post {--accent:#9ddcff}
+.post .case-top {background:linear-gradient(118deg,#0b0b0e 45%,#10202f)}
+.post .scene a {cursor:pointer}
+.post .scene img,.post .frame {display:block;width:100%;height:auto;border-radius:12px}
+.post .scene img {transition:transform .28s}
+.post .scene a:hover img {transform:translateY(-3px)}
+.post .cta {background:#ffdf78;color:#192338}
+.post .cta:hover {background:#ffecac}
+.post .post-grid,.review,.verification {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:5vw}
+.post .chapter>.frame,.post .chapter>.result {margin:0}
+.icons {display:grid;padding:0;list-style:none;gap:18px;margin:28px 0 0}
+.icons li {display:flex;align-items:center;gap:20px;color:#c1c8d5;font-size:14px}
+.icons img {width:52px;height:auto;image-rendering:pixelated}
+.icons strong {display:block;font-size:17px;color:#fff}
+.review {grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);margin-top:32px}
+.log-head,.log button {display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;padding:0 14px;gap:4px}
+.log-head {color:var(--muted);font-size:13px;margin-bottom:12px}
+.log button {cursor:pointer;width:100%;color:#f0f0fa;font:inherit;font-size:17px;background:transparent;border:0;border-top:1px solid #33343d;min-height:54px}
+.log button b,.log time {font:18px Consolas,monospace}
+.log :is(button,.log-head) :first-child {text-align:left}
+.log :is(button,.log-head) :last-child {text-align:right}
+.log button:hover {background:#21232d}
+.log button[aria-pressed=true] {background:#c9e8ff;color:#122139;border-radius:4px}
+.log button:focus-visible {outline:2px solid #ffdf78;outline-offset:2px}
+.post #note {margin:20px 0 0;font-size:16px;min-height:5.8em;color:#e9eaf0}
+.verification {grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.post .verification p {margin-block:16px}
+.post .verification .credit {font-size:14px}
+.post .verification .result {width:min(100%,275px);height:auto;border-radius:20px;justify-self:center}
+@media(max-width:880px){
+ .post .post-grid,.review,.verification {grid-template-columns:minmax(0,1fr);gap:26px}
+ .post .verification .result {width:224px}
+ .post #note {margin-top:14px;min-height:4em}
+ .log button {min-height:46px;font-size:15px}
+ .log button b,.log time {font-size:16px}
+ .review {margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){.post .scene img{transition:none}}
