@@ -209,6 +209,7 @@
     let cloud, now = 0, lastFrame = 0, lastSplat = -Infinity;
     let width, height, pointer, previous, pointerTime, raf;
     const originalCanvas = canvas;
+    const checked = new WeakSet();
 
     function resize() {
       width = Math.max(1, canvas.clientWidth);
@@ -217,6 +218,9 @@
       renderer.setRenderTarget(null);
       renderer.setPixelRatio(dpr);
       renderer.setSize(width, height, false);
+      if (document.documentElement.hasAttribute('data-paused')) {
+        requestAnimationFrame(() => renderer.render(scene, camera));
+      }
       camera.aspect = width / height;
       camera.zoom = Math.min(1, camera.aspect / .85);
       camera.updateProjectionMatrix();
@@ -243,6 +247,15 @@
     }
 
     function tick(timestamp) {
+      try {
+        renderFrame(timestamp);
+      } catch (error) {
+        console.warn('Particle rendering stopped', error);
+        stopGpu();
+      }
+    }
+
+    function renderFrame(timestamp) {
       raf = 0;
       const dt = lastFrame ? Math.min((timestamp - lastFrame) / 1000, .0333) : 1 / 60;
       lastFrame = timestamp;
@@ -279,11 +292,20 @@
       points.material.uniforms.clockTime.value = now;
       renderer.setRenderTarget(null);
       renderer.render(scene, camera);
+      // The bundled Three.js can log a link failure without throwing.
+      for (const { program } of renderer.info.programs) {
+        if (!program || checked.has(program)) continue;
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          stopGpu();
+          return;
+        }
+        checked.add(program);
+      }
       raf = requestAnimationFrame(tick);
     }
 
     function onVisibility() {
-      if (document.hidden) {
+      if (document.hidden || document.documentElement.hasAttribute('data-paused')) {
         cancelAnimationFrame(raf);
         raf = 0;
       } else if (!raf) {
@@ -292,22 +314,33 @@
       }
     }
 
-    originalCanvas.addEventListener('webglcontextlost', event => {
-      event.preventDefault();
+    function stopGpu() {
+      if (canvas !== originalCanvas) return;
+      originalCanvas.removeEventListener('webglcontextlost', stopGpu);
       cancelAnimationFrame(raf);
       removeEventListener('resize', resize);
       removeEventListener('pointermove', onPointer);
       removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('motionchange', onVisibility);
       document.removeEventListener('visibilitychange', onVisibility);
       mobile.removeEventListener('change', rebuild);
       useFallback();
-    }, { once: true });
+      renderer.dispose();
+    }
+    originalCanvas.addEventListener('webglcontextlost', stopGpu, { once: true });
     addEventListener('pointermove', onPointer, { passive: true });
     addEventListener('pointerdown', onPointer, { passive: true });
     addEventListener('resize', resize);
     mobile.addEventListener('change', rebuild);
+    document.addEventListener('motionchange', onVisibility);
     document.addEventListener('visibilitychange', onVisibility);
-    rebuild();
+    try {
+      rebuild();
+    } catch (error) {
+      console.warn('Particle initialization failed', error);
+      stopGpu();
+      return true;
+    }
     canvas.dataset.renderer = 'gpu';
     onVisibility();
     return true;
@@ -319,9 +352,15 @@
     canvas = replacement;
     canvas.dataset.renderer = 'static';
     drawFallback();
+    document.dispatchEvent(new Event('rendererchange'));
     addEventListener('resize', drawFallback);
   }
 
   reduced.addEventListener('change', () => location.reload());
-  if (reduced.matches || !window.THREE || !startGpu()) useFallback();
+  try {
+    if (reduced.matches || !window.THREE || !window.AxonFields || !startGpu()) useFallback();
+  } catch (error) {
+    console.warn('WebGL unavailable', error);
+    if (canvas.dataset.renderer !== 'static') useFallback();
+  }
 })();

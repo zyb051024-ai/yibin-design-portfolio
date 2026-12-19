@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>咖啡新手口味推荐 · 郑亦滨作品集</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="axon-case.css"><link rel="stylesheet" href="showcase.css"><link rel="icon" href="../assets/axon.svg" type="image/svg+xml"><script src="case-navigation.js" defer></script><script src="asset-preview.js" defer></script>
+  <script>
+    // Browsers give local files separate origins. Keep ordinary page entrances there.
+    if (/^https?:$/.test(location.protocol)) {
+      const transitions = document.createElement('style');
+      transitions.media = '(prefers-reduced-motion: no-preference)';
+      transitions.textContent = '@view-transition { navigation: auto; }';
+      document.head.append(transitions);
+    }
+  </script>
+</head><body><a class="skip" href="#main">跳到正文</a><header class="top"><a class="identity" href="../index.html#work" aria-label="AXON 作品集首页"><img class="axon-mark" src="../assets/axon.svg" width="32" height="32" alt=""><strong>AXON</strong></a><nav aria-label="站点导航"><a href="../index.html#work">作品集</a><a href="../index.html#about">关于我</a><a class="resume-link" href="../assets/yibin-zheng-ui.pdf" download="郑亦滨-UI设计实习生-工业设计.pdf" aria-label="下载郑亦滨的 UI 设计实习简历（PDF）">下载简历 <span aria-hidden="true">↗</span></a></nav></header>
+
+<main id="main" class="case coffee">
+  <section class="case-top">
+    <div class="case-copy" data-enter>
+      <a class="back" href="../index.html#work">← 作品目录</a>
+      <div class="project-id"><span>02 / 04</span>微信小程序　·　新手点单体验</div>
+      <h1>咖啡口味推荐</h1>
+      <p class="case-lead">第一次点咖啡，只知道自己怕酸。能不能从「低酸」这两个字开始，选出一杯喝得惯的咖啡？</p>
+      <p class="credit">团队项目 · 我参与调研与竞品分析，负责操作流程图和设计报告。界面与原型由组员完成。</p>
+      <div class="case-actions">
+        <a class="cta" href="#walk">体验点单流程 <span class="arrow arrow-down" aria-hidden="true"></span></a>
+        <a class="textlink" href="#route">查看操作流程图</a>
+      </div>
+    </div>
+    <div class="scene"><a href="assets/mini/coffee-detail.jpg" aria-label="放大查看燕麦拿铁详情" data-preview="燕麦拿铁详情"><span class="showcase coffee-art" aria-hidden="true"><img class="setting" alt="" src="assets/mini/coffee-oat.jpg"><img class="device front" alt="" src="assets/mini/coffee-detail.jpg"></span><span class="magnify" aria-hidden="true">＋</span></a></div>
+  </section>
+  <nav class="case-nav" aria-label="咖啡项目章节"><a href="#research">竞品分析</a><a href="#route">操作流程</a><a href="#walk">点单演示</a><a class="index-return" href="../index.html#work" aria-label="返回作品目录">← <span>目录</span></a><span class="reading" aria-hidden="true"></span></nav>
+  <section class="chapter spread" id="research">
+    <div>
+      <h2>热销的那杯，合我的口味吗？</h2>
+      <p>对比瑞幸和星巴克的点单路径时，我发现两种不同的选法。瑞幸用热销标签和默认规格帮人快速下单。星巴克提供更细的饮品定制，方便熟悉咖啡的人调整配方。</p>
+      <p>对新手来说，难的是把风味词和喝到嘴里的感觉联系起来。我们把「低酸」「微甜」放进搜索入口，再在详情页解释燕麦奶为什么会带来轻微的甜感。</p>
+    </div>
+    <div class="screens">
+      <a href="assets/mini/coffee-home.jpg" data-preview="咖啡首页"><img loading="lazy" src="assets/mini/coffee-home.jpg" alt="首页的咖啡探索入口"></a>
+      <a href="assets/mini/coffee-search.jpg" data-preview="搜索低酸"><img loading="lazy" src="assets/mini/coffee-search.jpg" alt="低酸搜索结果包括燕麦拿铁、澳白和冷萃"></a>
+    </div>
+  </section>
+  <section class="chapter route" id="route">
+    <h2>从「怕酸」到取餐的两段路</h2>
+    <p>我把任务拆成两段。第一段让新手有依据地选一杯，第二段让人看清定制改了什么、要付多少钱。</p>
+    <h3>01　认识一杯咖啡</h3>
+    <ol><li>首页搜索</li><li>选择低酸</li><li>读推荐理由</li><li>查看风味</li><li>对比喝过的咖啡</li><li>购买咖啡</li></ol>
+    <p>也可以从「口味」进入咖啡图鉴，直接找到燕麦拿铁。</p>
+    <h3>02　选配与下单</h3>
+    <ol><li>定制饮品</li><li>加入购物车</li><li>确认付款</li><li>支付成功</li><li>查看订单</li><li>核对取餐信息</li></ol>
+  </section>
+  <section class="chapter spread" id="walk">
+    <div>
+      <h2>试点一杯燕麦拿铁</h2>
+      <p>用团队原型截图分步演示。「低酸」是预设搜索词，结算使用示例订单，全程不产生交易。</p>
+      <div aria-live="polite" aria-atomic="true">
+        <h3 id="step-title">01 / 09　从首页开始</h3>
+        <p id="step-note">先从搜索框说说你喜欢的味道。</p>
+      </div>
+      <div class="walk-meter" aria-hidden="true"></div>
+      <div class="walk-controls" hidden>
+        <button type="button" disabled id="prev-step">上一步</button>
+        <button type="button" id="next-step">搜索低酸 →</button>
+      </div>
+      <noscript><p>开启 JavaScript 后可逐步查看点单流程。</p></noscript>
+    </div>
+    <div class="screens"><a id="walk-frame" href="assets/mini/coffee-home.jpg" data-preview="从首页开始"><img loading="lazy" src="assets/mini/coffee-home.jpg" alt="从首页开始" width="804" height="1748"></a></div>
+  </section>
+  <section class="chapter">
+    <h2>接下来要核对的两个细节</h2>
+    <p>加一份浓缩要多付 4 元，结算页却使用预设金额。另一个问题是，从支付成功页能查到订单，从个人中心进入却显示空状态。下一轮需要让两个入口读取同一笔订单，再请新手独立完成一次定制和查询。</p>
+  </section>
+  <a class="next" href="movie.html"><span><small>下一件作品　/　03</small>观影灵感</span><span aria-hidden="true">↗</span></a>
+  <script src="walk.js" defer></script>
+
+</main><footer><span>郑亦滨 / YIBIN ZHENG</span><a href="#main">回到顶部 ↑</a></footer></body></html>

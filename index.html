@@ -3,95 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="郑亦滨的工业设计与交互设计作品集，收录《观影灵感》《织序》和 AXON 实时动效研究。">
+  <meta name="description" content="郑亦滨，浙江科技大学工业设计本科在读，求职 UI 设计实习。作品集收录先摆为敬、咖啡新手口味推荐、观影灵感与织序，涵盖小程序设计、用户研究、交互原型和图标系统。">
   <meta name="theme-color" content="#000000">
-  <title>郑亦滨 · 交互设计作品集 / AXON</title>
+  <title>郑亦滨 · UI 与交互设计作品集 / AXON</title>
+  <meta property="og:title" content="郑亦滨 · UI 与交互设计作品集">
+  <meta property="og:description" content="从桌面试摆到咖啡点单，四个项目里的设计判断和交互原型。">
+  <meta property="og:type" content="website">
   <link rel="icon" href="assets/axon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio/showcase.css">
   <script defer src="assets/three.min.js"></script>
   <script defer src="fluid.js"></script>
   <script defer src="particles.js"></script>
   <script defer src="interface.js"></script>
+
+  <script>
+    // Browsers give local files separate origins. Keep ordinary page entrances there.
+    if (/^https?:$/.test(location.protocol)) {
+      const transitions = document.createElement('style');
+      transitions.media = '(prefers-reduced-motion: no-preference)';
+      transitions.textContent = '@view-transition { navigation: auto; }';
+      document.head.append(transitions);
+    }
+  </script>
 </head>
 <body>
+  <a class="skip" href="#projects-title">跳到精选作品</a>
   <canvas id="bg" aria-hidden="true"></canvas>
   <main class="ui" id="top">
-    <header class="brand luminous" lang="en">
+    <a class="brand luminous" href="#work" aria-label="AXON 作品集首页" lang="en">
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
         <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
         <polygon fill="currentColor" points="20,8 22.1,14.9 28.5,11.5 25.1,17.9 32,20 25.1,22.1 28.5,28.5 22.1,25.1 20,32 17.9,25.1 11.5,28.5 14.9,22.1 8,20 14.9,17.9 11.5,11.5 17.9,14.9"/>
       </svg>
       <div><span class="wordmark">AXON</span><p>Yibin Zheng</p></div>
-    </header>
+    </a>
     <nav class="view-nav" aria-label="站点导航">
       <a href="#work" data-view="portfolio" aria-current="page">作品集</a>
-      <a href="#studies" data-view="studies">动效研究</a>
+      <a href="#about" data-view="profile">关于我</a>
+      <a class="resume-link" href="assets/yibin-zheng-ui.pdf" download="郑亦滨-UI设计实习生-工业设计.pdf" aria-label="下载郑亦滨的 UI 设计实习简历（PDF）">下载简历 <span aria-hidden="true">↗</span></a>
     </nav>
+    <button class="motion" type="button" hidden aria-label="暂停动效" title="暂停动效">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3h3v12H4zm7 0h3v12h-3z"/><path d="M4 2l11 7-11 7z"/></svg>
+    </button>
 
     <section class="portfolio" id="work" aria-label="郑亦滨的作品集">
-      <div class="portfolio-intro" id="about" tabindex="-1">
+      <div class="portfolio-intro">
+        <p class="portfolio-role">求职意向 · 杭州 UI 设计实习</p>
         <h1>郑亦滨</h1>
-        <p class="portfolio-role">交互设计作品集</p>
-        <p>我是工业设计专业交互方向的学生。我关注人们如何选择，以及设计怎样让选择变得容易。</p>
+        <p>我在浙江科技大学读工业设计。想添个书架，又怕桌面太挤？我做了一个能先摆一摆、再决定买不买的小程序。</p>
+        <div class="intro-actions">
+          <a class="resume-link" href="assets/yibin-zheng-ui.pdf" download="郑亦滨-UI设计实习生-工业设计.pdf" aria-label="下载郑亦滨的 UI 设计实习简历（PDF）">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+            下载简历 <small>PDF</small>
+          </a>
+          <a class="profile-link" href="#about">了解我 <span aria-hidden="true">→</span></a>
+        </div>
       </div>
       <section class="portfolio-work" aria-labelledby="projects-title">
-        <h2 id="projects-title">精选作品</h2>
+        <h2 id="projects-title" tabindex="-1">精选作品 <span>04</span></h2>
         <div class="portfolio-projects">
+          <a class="portfolio-card" href="portfolio/space.html">
+            <span class="showcase space-art" aria-hidden="true"><img class="setting" alt="" src="portfolio/space-app/assets/wood-778b1d4c78.webp"><img class="device rear" alt="" src="portfolio/assets/mini/space-compare.png"><img class="device front" alt="" src="portfolio/assets/mini/space-home.png"></span>
+            <div class="portfolio-card-copy"><div><h3>先摆为敬</h3><p>小程序 / 空间试摆</p></div><span class="portfolio-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="portfolio-card" href="portfolio/coffee.html">
+            <span class="showcase coffee-art" aria-hidden="true"><img class="setting" alt="" src="portfolio/assets/mini/coffee-oat.jpg"><img class="device front" alt="" src="portfolio/assets/mini/coffee-detail.jpg"></span>
+            <div class="portfolio-card-copy"><div><h3>咖啡口味推荐</h3><p>小程序 / 用户研究</p></div><span class="portfolio-arrow" aria-hidden="true">↗</span></div>
+          </a>
           <a class="portfolio-card" href="portfolio/movie.html">
-            <div class="portfolio-cover movie-cover"><img src="portfolio/assets/movie-cover-hd.webp" width="2073" height="1137" alt=""></div>
-            <div class="portfolio-card-copy"><div><h3>观影灵感 <span lang="en">Movie Mood</span></h3><p>信息架构 / 交互原型</p></div><span class="portfolio-arrow" aria-hidden="true">↗</span></div>
+            <span class="showcase movie-art" aria-hidden="true"><img class="setting" alt="" src="portfolio/assets/screen4.webp"><img class="device left" alt="" src="portfolio/assets/screen1.webp"><img class="device right" alt="" src="portfolio/assets/screen4.webp"><img class="device front" alt="" src="portfolio/assets/screen2.webp"></span>
+            <div class="portfolio-card-copy"><div><h3>观影灵感</h3><p>信息架构 / 选片原型</p></div><span class="portfolio-arrow" aria-hidden="true">↗</span></div>
           </a>
           <a class="portfolio-card" href="portfolio/wear.html">
-            <div class="portfolio-cover wear-cover"><img src="portfolio/assets/icons.webp" alt=""></div>
-            <div class="portfolio-card-copy"><div><h3>织序 <span lang="en">WearFlow</span></h3><p>图标系统 / 界面应用</p></div><span class="portfolio-arrow" aria-hidden="true">↗</span></div>
+            <span class="showcase wear-art" aria-hidden="true"><span class="desk-ui"><img src="portfolio/assets/ui.webp" alt=""></span><span class="glyph wardrobe"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="2.5" width="17" height="19" rx="3"/><path d="M12 3v18M9 11v2m6-2v2"/></svg></span><span class="glyph spark"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M10 4Q11 12 18 13Q11 14 10 21Q9 14 2 13Q9 12 10 4Z"/><circle cx="19" cy="5" r="2"/></svg></span><span class="glyph sun"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 10h1m2-6 1 1m6-3v2m6 0-1 1m3 5h1m-3 5 1 1M9 8a5 5 0 0 1 8 4M6 21a5 5 0 1 1 5-6 3.4 3.4 0 1 1 2 6Z"/></svg></span></span>
+            <div class="portfolio-card-copy"><div><h3>织序</h3><p>图标系统 / 衣橱管理</p></div><span class="portfolio-arrow" aria-hidden="true">↗</span></div>
           </a>
         </div>
       </section>
     </section>
 
-    <div id="studies" lang="en" hidden>
-    <div class="counter" aria-label="Index 07">07</div>
-
-    <div class="tags" role="group" aria-label="Filter studies">
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="light" aria-pressed="false">Light</button>
-      <button type="button" data-filter="physics" aria-pressed="false">Physics</button>
-      <button type="button" data-filter="fluids" aria-pressed="false">Fluids</button>
-      <button type="button" data-filter="grid" aria-pressed="false">Grid</button>
-      <button type="button" data-filter="audio" aria-pressed="false">Audio</button>
-      <button type="button" data-filter="volumes" aria-pressed="false">Volumes</button>
-      <button type="button" data-filter="particles" aria-pressed="false">Particles</button>
-      <button type="button" data-filter="capture" aria-pressed="false">Capture</button>
-      <button type="button" data-filter="render" aria-pressed="false">Render</button>
-    </div>
-
-    <section class="list" tabindex="0" aria-label="Motion studies">
-      <article class="card" data-tags="light grid render">
-        <div class="thumb"><video src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/oraciteslArea.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Lattices / zone motion study"></video></div>
-        <div class="meta"><h2>Lattices<br>zone</h2><p>Ambient light<br>study</p></div>
-      </article>
-      <article class="card" data-tags="light physics volumes render">
-        <div class="thumb"><video src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/facet-glass-hero.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Prism / shell motion study"></video></div>
-        <div class="meta"><h2>Prism<br>shell</h2><p>Dispersion hero<br>render</p></div>
-      </article>
-      <article class="card" data-tags="fluids volumes particles render">
-        <div class="thumb"><video src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/stellarmind-hero.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Nebular / loop motion study"></video></div>
-        <div class="meta"><h2>Nebular<br>loop</h2><p>Procedural hero<br>sequence</p></div>
-      </article>
-      <article class="card" data-tags="capture">
-        <div class="thumb"><video src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/thedropthroughArea.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Fall / forward motion study"></video></div>
-        <div class="meta"><h2>Fall<br>forward</h2><p>Dolly track<br>study</p></div>
-      </article>
-      <p class="empty" role="status" hidden>No published studies for this tag.</p>
+    <section id="about" class="profile" hidden aria-labelledby="profile-name">
+      <div class="profile-bio">
+        <p class="profile-role">关于我　 /　 UI 与交互设计</p>
+        <h1 id="profile-name" tabindex="-1">郑亦滨</h1>
+        <p class="education">浙江科技大学 · 工业设计本科在读<br>2024.09 – 2028.06</p>
+        <p>我关注人们做选择时犹豫的那一刻。第一次点咖啡，能不能直接搜「低酸」？不知道电影名字，能不能按心情选片？</p>
+        <p>我用 Figma 梳理界面和交互，用 Illustrator、Photoshop 处理图标与视觉素材，也会借助 Codex 把方案做成网页原型。</p>
+        <div class="contact">
+          <p>杭州 · 每周 4–5 天 · 可长期实习</p>
+          <a href="mailto:zyb051024@gmail.com">zyb051024@gmail.com <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="intro-actions">
+          <a class="resume-link" href="assets/yibin-zheng-ui.pdf" download="郑亦滨-UI设计实习生-工业设计.pdf" aria-label="下载郑亦滨的 UI 设计实习简历（PDF）">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+            下载简历 <small>PDF</small>
+          </a>
+          <a class="profile-link" href="#work"><span aria-hidden="true">←</span> 返回作品</a>
+        </div>
+      </div>
+      <div class="abilities">
+        <h2>设计能力</h2>
+        <a href="portfolio/space.html#position">
+          <strong>交互原型</strong><span>先摆为敬</span>
+          <p>拖动、锁定物品，再切到实景，检查书桌的可用空间。</p>
+        </a>
+        <a href="portfolio/coffee.html#route">
+          <strong>用户研究与流程设计</strong><span>咖啡口味推荐</span>
+          <p>从新手怕酸的顾虑出发，拆解选咖啡和下单的两段流程。</p>
+        </a>
+        <a href="portfolio/movie.html#process">
+          <strong>信息架构</strong><span>观影灵感</span>
+          <p>让不知道片名的人也能按心情、同伴和类型选片。</p>
+        </a>
+        <a href="portfolio/wear.html#icon-rules">
+          <strong>图标与界面设计</strong><span>织序</span>
+          <p>用一致的线宽和圆角绘制八枚图标，区分录入、搭配和护理。</p>
+        </a>
+      </div>
     </section>
-
-    <aside class="about luminous" aria-label="About AXON">
-      <section><h2>[info]</h2><p>Studies are published as they are built and may not run on every device.</p></section>
-      <section><h2>[aims]</h2><p>An open logbook of real-time rendering research: surfaces, fluids, fields, and the little tools we build to shape them.</p><p>It is here to keep the work in view and to give each new project a place to grow.</p></section>
-      <section><h2>[exploring]</h2><ul><li>Signed surfaces</li><li>Cursor turbulence</li><li>Compute passes</li><li>Type in 3D space</li></ul></section>
-      <section><h2>[connect]</h2><a href="#work">Index -&gt; AXON</a><a href="mailto:hello@axonlab.dev">Mail -&gt; hello@axonlab.dev</a></section>
-    </aside>
-    </div>
   </main>
 </body>
 </html>

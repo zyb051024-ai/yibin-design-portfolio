@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>先摆为敬｜小空间收纳与试摆</title>
+<meta name="description" content="输入桌面或床边尺寸，保留已有物品，试摆收纳方案，比较可用空间和采购预算。照片在当前浏览器处理。">
+<meta name="theme-color" content="#faf6ef">
+<link rel="preload" as="image" href="assets/wood-778b1d4c78.webp" fetchpriority="high">
+<style id="first-paint">:root { --cream: #FAF6EF; --paper: #FFFDF8; --ink: #3E2F23; --sub: #8A7A68; --caramel: #B07D4F; --caramel-d: #96683E; --sage: #8FA98F; --sage-d: #6E8B6E; --red: #C0392B; --glass: rgba(255,252,247,.72); --shadow: 0 12px 32px rgba(62,47,35,.12); --shadow-s: 0 6px 18px rgba(62,47,35,.10); --r: 22px; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0px; padding: 0px; }
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); background: radial-gradient(900px 600px at 12% -10%, rgb(243, 228, 204) 0px, transparent 60%), radial-gradient(800px 560px at 105% 110%, rgb(220, 230, 212) 0px, transparent 55%), linear-gradient(160deg, rgb(247, 239, 224), rgb(250, 246, 239) 45%, rgb(241, 233, 218)); min-height: 100vh; }
+button { font: inherit; cursor: pointer; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; color: inherit; }
+input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--caramel); outline-offset: 2px; }
+.stage { display: grid; grid-template-columns: 230px minmax(0px, 430px) 320px; gap: 26px; justify-content: center; align-items: start; padding: 26px 18px 40px; max-width: 1120px; margin: 0px auto; }
+.side { position: sticky; top: 26px; }
+.brand { font-size: 26px; font-weight: 800; letter-spacing: 0.02em; }
+.brand small { display: block; font-size: 12.5px; font-weight: 500; color: var(--sub); margin-top: 5px; line-height: 1.55; }
+.navlist { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+.navlist button { text-align: left; padding: 11px 14px; border-radius: 14px; font-size: 14px; font-weight: 600; color: var(--sub); display: flex; gap: 10px; align-items: center; min-height: 44px; transition: 0.18s; }
+.navlist button .no { font-family: "SF Mono", monospace; font-size: 11px; background: rgb(239, 228, 210); color: var(--caramel-d); border-radius: 7px; padding: 2px 6px; }
+.navlist button.on { background: rgba(255, 255, 255, 0.85); color: var(--ink); box-shadow: var(--shadow-s); }
+.side .note { margin-top: 18px; font-size: 12px; color: var(--sub); line-height: 1.7; background: rgba(255, 255, 255, 0.55); border-radius: 16px; padding: 13px 15px; }
+.livecard { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 24px; box-shadow: var(--shadow); padding: 18px; }
+.livecard h3 { margin: 0px 0px 4px; font-size: 16px; }
+.livecard .cap { font-size: 12px; color: var(--sub); margin-bottom: 12px; line-height: 1.6; }
+.liveconcl { margin-top: 12px; font-size: 13px; line-height: 1.65; background: rgb(244, 237, 222); border-radius: 14px; padding: 11px 13px; }
+.phone { width: min(430px, 100%); margin: 0px auto; background: rgb(43, 33, 26); border-radius: 46px; padding: 11px; box-shadow: rgba(62, 47, 35, 0.3) 0px 30px 70px; }
+.screen { background: var(--cream); border-radius: 37px; overflow: hidden; height: min(844px, -74px + 100vh); min-height: 620px; display: flex; flex-direction: column; position: relative; }
+.statusbar { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 12px 22px 4px; font-size: 13px; font-weight: 700; position: relative; z-index: 30; }
+.scroll { flex: 1 1 0%; overflow: hidden auto; scrollbar-width: none; padding-bottom: 104px; }
+.scroll::-webkit-scrollbar { display: none; }
+.page { animation: 0.32s ease 0s 1 normal both running pagein; }
+@keyframes pagein {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: none; }
+}
+.tabbar { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 40; display: flex; gap: 6px; padding: 7px; border-radius: 99px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.2); border: 1px solid rgba(255, 255, 255, 0.65); box-shadow: var(--shadow); }
+.tabbar button { flex: 1 1 0%; min-height: 48px; border-radius: 99px; font-weight: 700; font-size: 14.5px; color: var(--sub); display: flex; align-items: center; justify-content: center; gap: 7px; }
+.tabbar button.on { background: var(--ink); color: rgb(255, 247, 234); }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; border-radius: 99px; background: linear-gradient(135deg,#BE8A58,var(--caramel) 55%,var(--caramel-d)); color: rgb(255, 249, 240); font-size: 16px; font-weight: 700; box-shadow: rgba(176, 125, 79, 0.35) 0px 12px 24px; transition: 0.18s; padding: 0px 18px; }
+.btn:active { transform: scale(0.985); }
+.btn.sage { background: linear-gradient(135deg,#9DB89B,var(--sage-d)); box-shadow: rgba(110, 139, 110, 0.32) 0px 12px 24px; }
+.btn.ghost { background: rgba(255, 255, 255, 0.8); color: var(--caramel-d); border: 1.5px solid rgb(227, 205, 178); box-shadow: none; }
+.btn.dark { background: var(--ink); box-shadow: rgba(62, 47, 35, 0.28) 0px 12px 24px; }
+.btnrow .btn { flex: 1 1 0%; }
+.toast { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(8px); background: rgba(43, 33, 26, 0.92); color: rgb(255, 247, 234); padding: 11px 18px; border-radius: 99px; font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 60; white-space: nowrap; max-width: 92%; }
+.toast.show { opacity: 1; transform: translateX(-50%); }
+.zonecard { position: relative; border-radius: 24px; overflow: hidden; background: rgb(255, 255, 255); box-shadow: var(--shadow-s); text-align: left; padding: 0px; transition: 0.2s; }
+.zonecard:active { transform: scale(0.98); }
+.zonecard:nth-child(2) { transform: translateY(24px) rotate(0.8deg); }
+.zonecard:nth-child(1) { transform: rotate(-0.8deg); }
+.zonecard .pic { height: 128px; position: relative; overflow: hidden; }
+.zonecard .meta { padding: 12px 14px 14px; }
+.zonecard .meta b { font-size: 19px; }
+.zonecard .meta p { margin: 4px 0px 8px; font-size: 12px; color: var(--sub); line-height: 1.55; }
+.mini-inputs input, .textin { width: 100%; border: 1.5px solid rgb(231, 218, 196); background: rgb(255, 253, 248); border-radius: 14px; padding: 12px; font-size: 15px; min-height: 48px; }
+@media (max-width: 1020px) {.stage { grid-template-columns: minmax(0px, 430px); padding: 0px; }
+.side { display: none; }
+.phone { border-radius: 0px; padding: 0px; box-shadow: none; width: 100%; }
+.screen { border-radius: 0px; height: 100dvh; min-height: 0px; }}
+@media print {.side, .tabbar, .statusbar { display: none !important; }
+.stage { display: block; padding: 0px; }
+.phone { box-shadow: none; padding: 0px; border-radius: 0px; }
+.screen { height: auto; overflow: visible; }
+.scroll { overflow: visible; padding-bottom: 0px; }}
+:root { --bg: #FAF6EF; --surface: #FFFCF7; --surface-2: #F3EBDD; --ink: #2B2118; --ink-2: #6E5D4D; --ink-3: #8A7967; --line: rgb(74 52 32/.08); --caramel: #A9744F; --caramel-deep: #8A5A33; --sage: #9CAF88; --sage-soft: #E4EBDB; --sage-deep: #4F664A; --cream: #FAF6EF; --paper: #FFFCF7; --sub: #6E5D4D; --caramel-d: #8A5A33; --sage-d: #4F664A; --r-xs: 8px; --r-sm: 12px; --r-md: 20px; --r-lg: 24px; --r-sheet: 28px; --r-full: 999px; --shadow-1: 0 1px 2px rgb(74 52 32/.05),0 4px 12px -4px rgb(74 52 32/.08); --shadow-2: 0 1px 2px rgb(74 52 32/.06),0 12px 24px -8px rgb(74 52 32/.14); --shadow-3: 0 2px 4px rgb(74 52 32/.08),0 24px 48px -12px rgb(74 52 32/.22); --shadow: var(--shadow-2); --shadow-s: var(--shadow-1); --ease-out: cubic-bezier(.05,.7,.1,1); --ease-std: cubic-bezier(.2,0,0,1); }
+body { font-size: 15px; line-height: 1.65; background: var(--bg); }
+.screen { background: var(--bg); }
+.screen::before { content: ""; position: absolute; inset: 0px; z-index: 0; pointer-events: none; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.scroll { position: relative; z-index: 1; }
+.brand { font-weight: 600; }
+.brand small { font-weight: 400; color: var(--ink-2); }
+.livecard { background: var(--surface); backdrop-filter: none; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-2); }
+.liveconcl { border-radius: var(--r-sm); }
+.side .note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink-2); }
+.navlist button { font-weight: 400; color: var(--ink-2); border-radius: var(--r-sm); }
+.navlist button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); font-weight: 600; }
+.tabbar { height: 64px; left: 16px; right: 16px; bottom: max(12px,env(safe-area-inset-bottom)); padding: 6px; border-radius: var(--r-full); background: rgba(255, 252, 247, 0.72); backdrop-filter: blur(16px) saturate(1.6); border: 1px solid rgba(255, 255, 255, 0.55); box-shadow: var(--shadow-3); }
+.tabbar button { min-height: 52px; font-weight: 400; color: var(--ink-2); transition: background 180ms var(--ease-std),color 180ms var(--ease-std); }
+.tabbar button.on { background: var(--ink); color: rgb(250, 246, 239); font-weight: 600; }
+.btn { min-height: 52px; border-radius: var(--r-full); background: var(--caramel-deep); color: rgb(255, 252, 247); font-size: 16px; font-weight: 600; box-shadow: rgba(138, 90, 51, 0.45) 0px 8px 20px -6px; transition: transform 120ms var(--ease-out); }
+.btn:active { transform: scale(0.98); }
+.btn.sage { background: var(--sage-deep); box-shadow: rgba(79, 102, 74, 0.4) 0px 8px 20px -6px; }
+.btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.btn.dark { background: var(--ink); box-shadow: var(--shadow-2); }
+.mini-inputs input, .textin { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-sm); }
+.zonecard { border-radius: var(--r-lg); box-shadow: var(--shadow-1); border: 1px solid var(--line); transition: transform 300ms var(--ease-std); }
+.zonecard:first-child { grid-column: span 2; transform: none; }
+.zonecard:first-child .pic { height: 168px; }
+.zonecard:nth-child(2) { transform: rotate(0.6deg); grid-column: span 2; }
+.zonecard:nth-child(2) .pic { height: 120px; }
+.zonecard .meta b { font-size: 17px; font-weight: 600; }
+.zonecard .meta p { font-size: 13px; color: var(--ink-2); }
+.toast { font-weight: 400; transition: opacity 300ms var(--ease-std),transform 300ms var(--ease-std); }
+.page { animation: pagein 400ms var(--ease-out) both; }
+@keyframes pagein {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {* { transition: none !important; animation: auto ease 0s 1 normal none running none !important; }}
+body { font-weight: 500; }
+.brand { font-weight: 800; }
+.brand small { font-weight: 500; }
+.btn { font-weight: 700; }
+.tabbar button { font-weight: 700; }
+.navlist button { font-weight: 600; }
+.stylecard .meta b, .zonecard .meta b { font-weight: 800; }
+.toast { font-weight: 600; }
+.zonecard:first-child { grid-column: auto; transform: rotate(-0.8deg); }
+.zonecard:first-child .pic { height: 128px; }
+.zonecard:nth-child(2) { grid-column: auto; transform: translateY(24px) rotate(0.8deg); }
+.zonecard:nth-child(2) .pic { height: 128px; }
+.zonecard .meta b { font-size: 19px; }
+.screen::before { content: ""; position: absolute; top: 0px; left: 0px; right: 0px; height: 100px; z-index: 45; pointer-events: none; background: linear-gradient(180deg,var(--cream) 80%,rgba(250,246,239,0)); }
+.screen.immersive::before { display: none; }
+.statusbar { position: absolute; top: 0px; left: 0px; right: 0px; height: 47px; flex: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start; padding: 15px 26px 0px 34px; z-index: 50; color: var(--ink); pointer-events: none; }
+.sb-time { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; line-height: 1; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; }
+.sb-icons { display: flex; align-items: center; gap: 7px; padding-top: 1px; }
+.sb-icons svg { display: block; }
+.island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 112px; height: 31px; background: rgb(0, 0, 0); border-radius: 99px; z-index: 51; pointer-events: none; }
+.island::after { content: ""; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 38% 38%, rgb(46, 61, 85) 0px, rgb(46, 61, 85) 32%, rgb(16, 21, 31) 70%); }
+.capsulebar { position: absolute; top: 53px; right: 10px; z-index: 50; pointer-events: none; }
+.wx-capsule { display: flex; align-items: center; justify-content: space-evenly; width: 87px; height: 32px; border-radius: 99px; background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(14px) saturate(1.3); border: 0.5px solid rgba(43, 33, 24, 0.16); box-shadow: rgba(62, 47, 35, 0.08) 0px 2px 10px; color: rgb(43, 33, 24); }
+.wx-capsule .wx-div { width: 1px; height: 18px; background: rgba(43, 33, 24, 0.16); }
+.wx-capsule svg { display: block; }
+.scroll { padding-top: 96px; }
+.screen.immersive .scroll { padding-top: 0px; }
+.screen.immersive .statusbar { color: rgb(255, 255, 255); text-shadow: rgba(0, 0, 0, 0.35) 0px 1px 8px; }
+.screen.immersive .hero .inner { padding-top: 104px; }
+@media print {.capsulebar, .island { display: none !important; }
+.scroll { padding-top: 0px; }}
+.glass, .progresscard, .tabbar { background: rgba(255, 252, 247, 0.68); backdrop-filter: blur(20px) saturate(1.4); }
+@supports not (backdrop-filter:blur(1px)) {.glass, .progresscard, .tabbar { background: rgb(255, 252, 247); }}
+.tabbar { background: linear-gradient(150deg, rgba(255, 253, 249, 0.72), rgba(255, 248, 238, 0.58)); backdrop-filter: blur(26px) saturate(1.7); border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: rgba(74, 52, 32, 0.35) 0px 16px 36px -10px, rgba(255, 255, 255, 0.95) 0px 1px 0px inset; }
+.zonecard .pic, .stylecard .pic, .plancard .pic { filter: saturate(1.12) contrast(1.05); }
+.zonecard, .stylecard { box-shadow: rgba(74, 52, 32, 0.1) 0px 4px 10px, rgba(74, 52, 32, 0.38) 0px 20px 38px -16px; }
+.btn { transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s; box-shadow: rgba(138, 90, 51, 0.55) 0px 10px 24px -8px; }
+.btn:active { transform: scale(0.97); box-shadow: rgba(138, 90, 51, 0.5) 0px 4px 12px -6px; }
+.btn.ghost { box-shadow: none; }
+@keyframes pageIn {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: none; }
+}
+.page { animation: 0.45s cubic-bezier(0.05, 0.7, 0.1, 1) 0s 1 normal both running pageIn; }
+@keyframes cardIn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+  100% { opacity: 1; transform: none; }
+}
+.card, .listrow, .casecard, .zonecard, .stylecard, .plancard, .task { animation: 0.5s cubic-bezier(0.05, 0.7, 0.1, 1) 0s 1 normal both running cardIn; }
+@media (prefers-reduced-motion: reduce) {.page, .card, .listrow, .casecard, .zonecard, .stylecard, .plancard, .task { animation: auto ease 0s 1 normal none running none; }}
+.screen, .screen * { scrollbar-width: none; }
+.screen::-webkit-scrollbar, .screen ::-webkit-scrollbar { display: none; width: 0px; height: 0px; }
+@keyframes zoneFade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.zonecard { animation: 0.5s cubic-bezier(0.05, 0.7, 0.1, 1) 0s 1 normal both running zoneFade; }
+.zonecard:nth-child(1) { transform: rotate(-1deg); }
+.zonecard:nth-child(2) { transform: translateY(28px) rotate(1deg); }
+.zonecard:nth-child(1):active { transform: rotate(-1deg) scale(0.98); }
+.zonecard:nth-child(2):active { transform: translateY(28px) rotate(1deg) scale(0.98); }
+.btn[disabled] { opacity: 0.45; pointer-events: none; }
+.zonecard { overflow: visible; }
+.zonecard .pic { border-radius: 24px 24px 0px 0px; }
+.page { animation: 0.4s cubic-bezier(0.05, 0.7, 0.1, 1) 0s 1 normal both running pagein; }
+.card, .listrow, .casecard, .zonecard, .stylecard, .plancard, .task { animation: auto ease 0s 1 normal none running none; }
+.zonecard { animation: 0.5s cubic-bezier(0.05, 0.7, 0.1, 1) 0s 1 normal both running zoneFade; }
+.photo-actions .btn { width: 100%; }
+
+
+.screen.glass-flow :is(.glass, .plancard .data, .photo-tip, .corner-status, .tabbar) { background: linear-gradient(150deg, rgba(255, 253, 249, 0.56), rgba(255, 244, 226, 0.4) 58%, rgba(235, 242, 226, 0.37)); backdrop-filter: blur(30px) saturate(1.82); border-color: rgba(255, 255, 255, 0.86); box-shadow: var(--float-shadow),inset 0 0 0 1px rgba(255,255,255,.86); }
+.screen.glass-flow .tabbar { background: linear-gradient(150deg, rgba(255, 253, 249, 0.62), rgba(255, 244, 226, 0.46)); }
+.screen.glass-flow :is(.chip, .btn.ghost, .photostatus button, .frontrow input, .dimcard input, .measure-settings select, .task:not(.done) .box, .compare .knob, .planitem) { background: linear-gradient(150deg, rgba(255, 253, 249, 0.48), rgba(255, 244, 226, 0.33)); backdrop-filter: blur(18px) saturate(1.62); border-color: rgba(255, 255, 255, 0.78); box-shadow: rgba(255, 255, 255, 0.95) 0px 1px 0px inset, rgba(74, 52, 32, 0.4) 0px 10px 24px -14px, rgba(255, 255, 255, 0.78) 0px 0px 0px 1px inset; }
+@supports not (backdrop-filter:blur(1px)) {.screen.glass-flow :is(.glass, .card, .dimcard, .frontrow, details.helper, .listrow, .task, .savedcard, .placement-list, .plancard, .plancard .data, .pair-tabs, .gap-summary, .photo-tip, .tabbar) { background: rgba(255, 252, 247, 0.94) !important; }}
+
+@media screen {.screen .scroll { min-height: 0px; padding-bottom: 20px; scroll-padding-block: 92px 22px; overscroll-behavior: contain; }
+.screen .tabbar { position: relative; inset: auto; flex: 0 0 auto; margin: 6px 16px max(10px,env(safe-area-inset-bottom)); height: 56px; padding: 4px 6px; box-shadow: rgba(84, 52, 24, 0.082) 0px 4px 16px, rgb(255, 255, 255) 0px 1px inset; }
+.screen .tabbar button { min-height: 44px; }
+.screen:not(.immersive) .scroll { padding-top: 2px; margin-top: 84px; scroll-padding-top: 8px; }
+.screen:not(.immersive) .page > .stepbar { padding-top: 4px; }
+.screen .scroll .page { padding-bottom: 6px; }
+.screen.glass-flow :is(.task, .savedcard, .planitem, .listrow, .chip, .frontrow input, .dimcard input, .tabbar, .btn.ghost, .pair-tabs, .exclnote, .adjust) { backdrop-filter: none !important; }
+.screen.glass-flow .tabbar { background-color: rgba(255, 250, 242, 0.79); }
+@media (prefers-reduced-transparency: reduce) {.screen * { backdrop-filter: none !important; }}}
+@media screen and (max-height: 720px) {.screen:not(.immersive) .scroll { margin-top: 52px; }
+.screen:not(.immersive) .capsulebar { display: none; }
+.screen:not(.immersive)::before { height: 52px; }}
+@media print {.screen:not(.immersive) .scroll { margin: 0px; }}
+.k-title, .keep-row, .outside label, #need-inputs label, .sheethead { display: flex; justify-content: space-between; align-items: center; gap: 9px; }
+.sheet22 { width: min(400px, 94vw); padding: 0px 18px 20px; max-height: 90dvh; overflow: auto; border: 1px solid rgb(255, 255, 255); border-radius: 26px; background: linear-gradient(145deg, rgb(255, 250, 242), rgb(245, 233, 216)); color: rgb(56, 42, 30); box-shadow: rgba(56, 35, 18, 0.314) 0px 25px 90px; margin: auto; }
+.sheet22::backdrop { background: rgba(41, 27, 17, 0.48); backdrop-filter: blur(7px); }
+.sheethead { font-size: 21px; position: sticky; top: 0px; background: rgba(255, 248, 239, 0.93); z-index: 3; padding: 12px 0px; margin-bottom: 5px; }
+.sheethead button { font-size: 24px; width: 40px; height: 40px; border-radius: 50%; background: rgba(235, 223, 206, 0.5); color: rgb(82, 63, 48); }
+.screen[data-page="P01"] { background: rgb(248, 241, 229); }
+.studio22 { color: rgb(55, 41, 28); }
+.cover22 { height: 314px; position: relative; isolation: isolate; color: white; padding: 52px 21px 0px; overflow: hidden; }
+.cover22 > img, .cover22::before { position: absolute; width: 100%; height: 100%; inset: 0px; object-fit: cover; z-index: -2; }
+.cover22::before { content: ""; z-index: -1; background: linear-gradient(rgba(39, 30, 21, 0.65), rgba(33, 25, 8, 0.082) 40%, rgba(26, 20, 13, 0.41) 56%, rgba(30, 21, 12, 0.733) 91%); }
+.cover22 header { display: flex; gap: 8px; align-items: center; font-size: 21px; font-weight: 800; letter-spacing: 1px; }
+.cover22 header svg { color: rgb(255, 232, 190); }
+.lead22 { position: absolute; bottom: 60px; left: 21px; right: 12px; text-shadow: rgba(27, 16, 9, 0.36) 0px 1px 9px; }
+.lead22 h1 { font-size: clamp(23px, 7.4vw, 32px); letter-spacing: -0.5px; line-height: 1.3; font-weight: 800; margin: 0px 0px 5px; }
+.lead22 p { font-size: 13px; color: rgb(255, 252, 241); margin: 0px; }
+.paper22 { border-radius: 30px 30px 0px 0px; background: radial-gradient(360px 420px at 0px 125px, rgb(250, 231, 205), transparent), radial-gradient(310px 580px at 99% 500px, rgb(225, 229, 210), transparent), rgb(250, 245, 237); position: relative; padding: 1px 17px 22px; margin-top: -19px; }
+.entry22 { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; padding: 7px; margin: -22px 0px 2px; gap: 3px; background: linear-gradient(135deg, rgba(255, 253, 247, 0.92), rgba(255, 250, 241, 0.85)); box-shadow: rgba(81, 53, 29, 0.3) 0px 10px 32px -13px, white 0px 0px 0px 1px inset; border-radius: 24px; backdrop-filter: blur(16px); }
+.entry22 button, .start-zone button, .starter22 button, .zones22 span, .screen .tabbar button { display: flex; align-items: center; justify-content: center; gap: 7px; }
+.entry22 button { height: 52px; font-size: 14px; font-weight: 650; color: rgb(86, 64, 43); border-radius: 18px; }
+.entry22 button:first-child { font-size: 16px; background: linear-gradient(135deg, rgb(89, 117, 84), rgb(59, 86, 59)); color: white; box-shadow: rgba(255, 255, 255, 0.27) 0px 1px inset, rgba(56, 67, 36, 0.1) 0px 4px 10px; }
+.section22 { display: flex; justify-content: space-between; align-items: center; margin: 22px 1px 12px; }
+.section22 h2 { margin: 0px; font-size: 21px; letter-spacing: -0.55px; line-height: 1.4; }
+.section22 small, .section22 button { color: rgb(116, 90, 65); font-size: 12px; font-weight: 600; }
+.resume22 { display: flex; gap: 13px; width: 100%; align-items: center; text-align: left; background: linear-gradient(110deg, rgba(255, 255, 255, 0.7), rgba(248, 249, 239, 0.7)); border: 1px solid white; box-shadow: rgba(88, 66, 48, 0.047) 0px 5px 18px; border-radius: 21px; padding: 10px 15px 10px 10px; color: rgb(57, 45, 33); }
+.resume22 img { width: 74px; height: 63px; object-fit: cover; border-radius: 14px; }
+.resume22 span { flex: 1 1 0%; display: grid; gap: 5px; font-size: 15px; }
+.resume22 small { font-size: 12px; color: rgb(105, 83, 60); }
+.resume22 i, .resume22 em { height: 4px; background: rgb(233, 222, 206); border-radius: 10px; display: block; }
+.resume22 em { background: rgb(87, 115, 85); }
+.zones22, #ideas22, .start-zone { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 12px; }
+.zones22 .zonecard { position: relative; display: block; min-width: 0px; width: 100%; height: 128px; margin: 0px; padding: 0px; overflow: hidden; border-radius: 21px; transform: none; border: 1px solid rgb(255, 255, 255); box-shadow: rgba(74, 51, 18, 0.333) 0px 8px 24px -14px; }
+.zones22 .zonecard img { width: 100%; height: 100%; object-fit: cover; }
+.zones22 .zonecard span { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 8px 11px; color: rgb(52, 40, 24); background: rgba(255, 250, 241, 0.84); backdrop-filter: blur(13px); border: 1px solid rgba(255, 255, 255, 0.533); border-radius: 15px; font-size: 15px; font-weight: 750; }
+.zones22 span svg:last-child { margin-left: auto; }
+.filter22 { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding: 1px 0px 12px; }
+.filter22::-webkit-scrollbar { display: none; }
+.filter22 button { padding: 8px 14px; min-height: 37px; white-space: nowrap; font-size: 13px; font-weight: 600; border-radius: 22px; background: rgba(255, 252, 248, 0.66); color: rgb(103, 77, 49); border: 1px solid white; }
+.filter22 button[aria-pressed="true"], .condition22 button[aria-pressed="true"], .start-zone button[aria-pressed="true"] { background: rgb(72, 95, 67); color: white; }
+#ideas22 { align-items: start; gap: 15px 12px; }
+.idea22 { text-align: left; display: grid; gap: 5px; color: rgb(54, 40, 26); min-width: 0px; }
+.idea22 span { display: block; position: relative; aspect-ratio: 1.24 / 1; overflow: hidden; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.686); }
+.idea22 img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+.idea22:hover img { transform: scale(1.05); }
+.idea22 i { position: absolute; bottom: 8px; left: 8px; padding: 4px 9px; border-radius: 20px; color: white; background: rgba(51, 39, 27, 0.62); font-style: normal; font-size: 11px; backdrop-filter: blur(8px); }
+.idea22 b { font-size: 14px; line-height: 1.4; margin: 1px 3px 0px; }
+.idea22 small { font-size: 12px; color: rgb(112, 83, 54); margin: 0px 3px; }
+.case22 p, .starter22 p { margin: 8px 0px 14px; line-height: 1.6; color: rgb(107, 84, 58); font-size: 14px; }
+.start-zone button { padding: 14px 0px; font-size: 16px; background: rgb(255, 250, 241); border-radius: 16px; font-weight: 650; }
+.starter22 .btn { margin-top: 10px; }
+.starter22 #draft-tip { font-size: 13px; margin: 16px 0px 12px; }
+.screen .tabbar button.tab-new { flex: 0 0 auto; color: rgb(255, 255, 255); background: rgb(74, 103, 70); padding: 0px 13px; min-height: 42px; font-weight: 650; box-shadow: rgba(55, 67, 43, 0.145) 0px 3px 9px; }
+.screen .tabbar #tab-home, .screen .tabbar #tab-mine { background: none; color: rgb(117, 93, 72); white-space: nowrap; font-size: 14px; }
+.screen .tabbar .on:is(#tab-home, #tab-mine) { color: rgb(53, 79, 53); font-weight: 800; }
+@media (max-width: 355px) {.paper22 { padding-inline: 12px; }
+.screen .tabbar { margin-inline: 8px; }
+.screen .tabbar button { gap: 4px; }
+.screen .tabbar button.tab-new { padding-inline: 9px; }
+.entry22 button:first-child { font-size: 14px; }
+.entry22 button:last-child { font-size: 13px; }
+.zones22 .zonecard { height: 108px; }}
+@media (max-height: 700px) {.cover22 { height: 268px; }
+.zones22 .zonecard { height: 100px; }}
+.guide22 { font-size: 13px; color: rgb(114, 86, 55); }
+.guide22 b { display: block; color: rgb(66, 49, 31); font-size: 15px; margin: 15px 0px 3px; }
+.sheet22 .lockline { font-weight: 700; }
+@media (max-height: 700px) {.sheet22 { padding-bottom: 12px; }
+.sheethead { padding: 5px 0px; }
+.sheet22 .btn { min-height: 44px; }}
+.screen .navlist .no { font-size: 12px; }
+.open23 .btn { flex: 1 1 0%; }
+.sheet22 .textin { width: 100%; display: block; margin: 8px 0px 16px; padding: 13px; background: rgb(255, 253, 246); border-radius: 13px; border: 1px solid rgb(215, 199, 176); font-size: 16px; }
+.sheet22 .btn + .btn { margin-top: 10px; }
+.sheet22 .keep-row img, .mine23 .keep-row img { height: 48px; width: 48px; object-fit: cover; border-radius: 12px; }
+.project23 b, .project23 small, .resume22 b { display: block; overflow-wrap: anywhere; }
+.sheet22 .keep-row, .mine23 .keep-row { padding: 9px 0px; line-height: 1.5; }</style>
+<style>.cover22,.zonecard,.idea22>span{background-color:#927957;background-size:cover;background-position:center}.studio22 .cover22{background-image:url(data:image/webp;base64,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)} .zones22 .zonecard[data-zone="desk"]{background-image:url(data:image/webp;base64,UklGRswBAABXRUJQVlA4IMABAACwCgCdASpCACwAPv1mqU+rJSOiMzOcAWAfiWUAwzRhSU11wA0vz4cqfVR+D/1gEYhdWPrRyEx18888KESHgPNtYFJ14uiu37p1BGnDmhWUajBP7rI86xx8FCIpB3gAAP6NN6bOOvRslT8Uppz7489osjZ7EYZC2TtB15piOtUMbpvdzxqJ3akVbPAEWzxLImasJqBxr/x6Dvlyfksz8+5ylErIO9kMLwhW7ge4/MqFCrk23PmeI16P2ACWAsbrhOIrexcUsV+q0cypY1RXPKl30H/vZcq0awMinj9P+R4Ii6W5K83DK2baYqaICNVLmnKuYBVVpYtdtVf6tZPohAOUA4v/WGKteHXU0vHpDKh+gWG4OXr2Vx68/Q5Bqo0iQiA41cAxEot7UnIiqwA+T9Q6CXEmIkLHbh63j6KHayenRGTjcn/h+YKIhonASEnmx+lbp3iIbNR5O4zHoAgmBjilYGJ0Hccmu0F6CGdtDt43iKFLpKkQlw/WN+7KKwmv8m2OUcQmW0Tocwx7G/OUf3KLzLky8woOThLqdJr9aFpPm9dFxhnSU8pIP6s5L8J/XHy68DACTxUkqqzKrsRdAAAA)} .zonecard[data-zone="bed"]{background-image:url(data:image/webp;base64,UklGRkQCAABXRUJQVlA4IDgCAACQDQCdASpCACwAPv1srU+rJiQiKJv9yWAfiUAXz4O9MFuCWPP7iha52QB5YNixWzbhOSmDN1576v3Ypkg64NAQGQKfMcfZv2blHwcdBgbcUvKcJp32xRmS1Cs3gh7rCzFBGFgCHKxqZKVTANRGPNYJwHjcTAAA/vkSmZoEJkUm1SprTF2LBllcV04Fi3Mp3Jhpds7XLAb3c5F77+xb+5NvzgCCWzfsqxkpD3ak+v8+18/lle7hqO3NpHrNT1KnvB0BleFFtog7KM+hAnmPqz3uwaRs6V6UFRkepk+MlMud/GZW9zmdkg0xNydPp44pAR/thI3blUec3Qq1NgaQcR2rKpZZvBLBdAsZ96nofXQmeYN2lzfYdy/1sh13DP6vQf6PRq2QyM8Zs4qP2aC53wZf6ukNxoxhT1csxKJYbDuuFpmk+Ncb7yXUgoUDGQ5XgGefxmNGMUVZ6fkVRmqDwWia97W8PKjYLeYgks09dEd3dR03wlJ7NUEzZ+u1hQvLCj/G8HS5Yov+oWf+zX0q9OQ2D7hYkD8DkDwmtoLYMCarXFtkJRw6q0UAovRxD2klzORjd4AGsVwZHggTL11AvCkjUgJ78se0sTEPGcDEynthfxzwWqRTTqfQWtcPjVUaNCbstcv7PFrSc7vk7zf9NafOoXqEgB/oglq812JsKDEJ8TfHPZG0wGjG8lbXSh7KKDISoi1QSiTH7NXSWhB3lYydbEGx7FjOJ9oJXLmWrqubM+WRRciEaAAA)} #wait-for-planner{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#382e23;color:white;padding:13px 18px;border-radius:28px;z-index:1100;white-space:nowrap;font-size:14px}.idea22 img[data-cover]{visibility:hidden}</style></head>
+<body>
+<div class="stage">
+  <aside class="side">
+    <div class="brand">先摆为敬<small>小空间收纳与试摆</small></div>
+    <nav class="navlist" id="sidenav"></nav>
+    <div class="note">按实测尺寸规划空间。商品外尺寸、配件和到手价请在购买前核实。</div>
+  </aside>
+
+  <div class="phone"><div class="screen">
+    <div class="statusbar" id="statusbar"><span class="sb-time">9:41</span><span class="island"></span><span class="sb-icons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="4.7" width="3" height="6.3" rx="1"/><rect x="9" y="2.3" width="3" height="8.7" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.6 3.6a10 10 0 0 1 12.8 0"/><path d="M4 6.4a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.8" r="1.25" fill="currentColor" stroke="none"/></svg><svg width="27" height="12" viewBox="0 0 27 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="14.4" height="8" rx="2" fill="currentColor"/><rect x="23.4" y="4" width="2.2" height="4" rx="1.1" fill="currentColor" fill-opacity=".4"/></svg></span></div><div class="capsulebar"><span class="wx-capsule"><svg width="20" height="6" viewBox="0 0 20 6" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="2.3"/><circle cx="10" cy="3" r="2.3"/><circle cx="17" cy="3" r="2.3"/></svg><span class="wx-div"></span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="9" r="2" fill="currentColor"/></svg></span></div>
+    <div class="scroll" id="scroll"></div>
+    <div class="tabbar">
+      <button id="tab-home" onclick="go('P01')">首页</button><button class="tab-new" onclick="openStart()">改造</button>
+      <button id="tab-mine" onclick="go('P09')">我的空间</button>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+
+  <aside class="side">
+    <div class="livecard">
+      <h3>当前方案俯视图</h3>
+      <div class="cap" id="livecap">选择区域后，这里实时显示排布与校验结论。</div>
+      <div id="liveplan"></div>
+      <div class="liveconcl" id="liveconcl">尚未生成方案。</div>
+    </div>
+  </aside>
+</div>
+<button id="wait-for-planner" hidden role="status" onclick="loadPlanner()">正在加载空间规划工具…</button>
+<script>
+"use strict";
+var STYLES={
+  gaming:{name:"沉浸电竞",desc:"深色桌面、灯带和设备区",note:"最受欢迎",accent:"#3E5C76",
+    dots:["#232A33","#67D7E8","#8A5CF6"],grad:"linear-gradient(150deg,#1B2430,#2C3E55 55%,#173A44)",glow:"#67D7E8"},
+  minimal:{name:"浅色简约",desc:"浅木、白色收纳和留白",note:"干净通透",accent:"#B07D4F",
+    dots:["#F3EDE2","#D9C6A6","#FFFFFF"],grad:"linear-gradient(150deg,#F6F0E4,#EADFCB 55%,#DCC9A8)",glow:"#FFE9C4"},
+  focus:{name:"学习专注",desc:"书本、台灯和低干扰桌面",note:"低干扰",accent:"#7A8B6F",
+    dots:["#E8DFC8","#7A8B6F","#4A4238"],grad:"linear-gradient(150deg,#EFE6D2,#DCCFAF 55%,#B9C0A4)",glow:"#FFF0C9"},
+  craft:{name:"手作收纳",desc:"工具、材料和分区盒",note:"分区治愈",accent:"#A9714B",
+    dots:["#C98F5F","#E8D8BE","#8FA98F"],grad:"linear-gradient(150deg,#F0DFC4,#DFC096 55%,#C4A97E)",glow:"#FFE3B8"},
+  retro:{name:"复古暖调",desc:"暖木、织物和旧物感",note:"旧物感",accent:"#9C5B3C",
+    dots:["#8A5A3B","#D9A05B","#EFE0CC"],grad:"linear-gradient(150deg,#E9D3B4,#C99A68 55%,#9C6B45)",glow:"#FFD9A0"},
+  green:{name:"绿植治愈",desc:"绿植、自然光和呼吸感",note:"呼吸感",accent:"#5F7D5A",
+    dots:["#5F7D5A","#A8C3A0","#EFE8D8"],grad:"linear-gradient(150deg,#E4EDD8,#B9CFAC 55%,#7FA07A)",glow:"#F2FFD9"}
+};
+/* ================= 状态 ================= */
+var S={
+  page:"P01", zone:"desk",
+  dims:{w:120,d:60,h:80,front:20}, confirmed:false,
+  style:"gaming", budget:300, maxItems:3, custom:[], minBooks:0,owned:[],kept:[],needs:{},spine:2.5,outside:0,
+  photo:null, photoName:null, a4:false, borrowed:["增高架","洞洞板","灯光"],
+  planSel:"A", manual:{}, manualRot:{}, undoStack:[], tasks:{}, caseResult:null, comparePos:50, photoSize:null, measurement:null, photoCorners:null, cornerDraft:null, reference:null, layouts:{}, recordId:null,mode:0,limits:[300,100,0],paused:null,zero23:null,
+  drafts:{desk:null,bed:null}
+};
+var PAGES=[["P01","首页"],["P02","空间照片"],["P03","实测尺寸"],["KEEP","保留物品"],["P04","改造偏好"],["P05","尺寸布局"],["P06","效果预览"],["P07","方案对比"],["P08","改造清单"],["P09","我的空间"]];
+var STEP={"P02":1,"P03":2,"KEEP":3,"P04":4,"P05":5,"P06":6,"P07":7};
+const icons22={
+ book:'M4 4h5v16H4z M10 4h4v16h-4z M16 5l3-1 3 15-3 1z',
+ game:'M8 6h8q4 0 5 7t-4 4l-2-2H9l-2 2q-5 3-4-4T8 6 M6 11h4m-2-2v4m7-2h.2m2.5 2h.2',
+ wire:'M7 3v4m4-4v4M5 7h8v2a4 4 0 0 1-8 0zM9 13v3a5 5 0 0 0 10 0v-5m-2 0h4V6h-4z',
+ daily:'M4 10h7v11H4zM6 7h3v3H6zM14 6h6v15h-6zM17 6V3h4',
+ show:'M4 20h16M7 17l1-5-4-4 5-1 3-5 3 5 5 1-4 4 1 5-5-2z',
+ work:'M3 20h18M5 17l1-5L16 2l4 4L10 16zM13 5l4 4',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',camera:'M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',desk:'M2 7h20v3H2zM4 11v9m16-9v9m-1-6h-5v-4',bed:'M3 19V5m0 10h18v4m0-4v-4q0-3-4-3h-6v7M5 11h4V8H5z',
+ home:'M3 11l9-8 9 8M5 9v12h5v-7h4v7h5V9',save:'M6 3h12v18l-6-4-6 4z',plus:'M12 4v16M4 12h16',move:'M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4',arrow:'M4 12h16m-6-6 6 6-6 6'};
+function sym(k,n=19){return '<svg width="'+n+'" height="'+n+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons22[k]+'"/></svg>'}
+function openSheet(content,title){
+ const dialog=document.createElement('dialog');dialog.className='sheet22';
+ dialog.setAttribute('aria-label',title);
+ dialog.innerHTML='<div class="sheethead"><b>'+title+'</b><button onclick="this.closest(\'dialog\').close()" aria-label="关闭">×</button></div>'+content;
+ document.body.append(dialog);
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ dialog.showModal();return dialog;
+}
+var PHOTOS={
+ greenBed:"assets/greenBed-582bbe79d9.webp",
+ hero:"assets/hero-133adc18a2.webp",
+ minimal:"assets/minimal-0d1a0e52b2.webp",
+ bed:"assets/bed-e260efb8e0.webp",
+ wood:"assets/wood-778b1d4c78.webp",
+ focus:"assets/focus-da1a10dd30.webp",
+ craft:"assets/craft-ca867072b2.webp",
+ retro:"assets/retro-15374398d7.webp"
+};
+/* 风格 → 照片（六种风格各一张独立照片） */
+var STYLE_PHOTO={
+ gaming:{p:"hero",pos:"50% 45%",f:""},
+ minimal:{p:"minimal",pos:"50% 50%",f:""},
+ focus:{p:"focus",pos:"50% 45%",f:""},
+ craft:{p:"craft",pos:"50% 45%",f:""},
+ retro:{p:"retro",pos:"50% 45%",f:""},
+ green:{p:"wood",pos:"50% 42%",f:"saturate(1.06)"}
+};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+const draftKey22='xbwj-space-draft-22';
+const journal22=[];
+let history22=[],collection22='all',entryZone='desk',entryIdea=null;
+const gallery22=[
+ ['focus','desk','给书本留一排靠窗的位置',95,55,160],
+ ['gaming','desk','耳机上墙，线材入盒',120,60,300],
+ ['green','bed','床边留一角给绿植',80,45,180],
+ ['minimal','desk','一张小桌，两种用途',85,50,150],
+ ['retro','desk','暖木色的夜读角',110,60,220],
+ ['craft','desk','手作工具随手可取',120,65,250],
+ ['minimal','bed','让床头只留常用物',75,48,320],
+ ['green','desk','窗边的绿意工作台',115,60,240]
+];
+const filters22={all:'推荐',gaming:'电竞',minimal:'简约',focus:'学习',green:'绿植',retro:'复古',craft:'手作'};
+function zoneName22(z){return z==='bed'?'床边':'桌面'}
+function last22(){
+ return journal22.slice().sort((a,b)=>b.time-a.time)[0];
+}
+let projectId23=null,projectName23='',tab23=0,inventory23=[],hearts23=[],view23=0;
+const session23=new Map(),visual23=new Map(),db23='xbwj-spaces-23';
+const newId23=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+function defaultName23(zone){
+ let n=1;while(journal22.some(j=>j.name===zoneName22(zone)+'改造 '+n))n++;
+ return zoneName22(zone)+'改造 '+n;
+}
+function persist23(){
+ try{localStorage.setItem(db23,JSON.stringify({projects:journal22,inventory:inventory23,hearts:hearts23}));return true}
+ catch{toast('本机存储不可用，当前变更仅本次保留');return false}
+}
+function loadJournal(){
+ try{
+  const data=JSON.parse(localStorage.getItem(db23)||'null');
+  inventory23=data?.inventory||[];hearts23=data?.hearts||[];
+  const rows=data?.projects||JSON.parse(localStorage.getItem(draftKey22)||'[]');
+  for(const j of rows){
+    if(!['desk','bed'].includes(j.zone)||!j.state||!STYLES[j.state.style]||!STEP[j.page]&&j.page!=='P08')continue;
+    j.id=j.id||newId23();j.name=j.name||defaultName23(j.zone);
+    journal22.push(j);
+  }
+
+ }catch{toast('读取本机项目失败')}
+}
+function project22(){
+ const latest=last22();
+ if(!latest){
+  const last=loadSaved()[0];
+  if(!last)return '';
+  return '<div class="section22"><h2>最近保存</h2><button onclick="go(\'P09\')">全部方案 ›</button></div><button class="resume22" onclick="restoreSaved(0)"><span><b>'+esc(last.title)+'</b><small>'+esc(last.meta)+'</small></span>'+sym("arrow")+'</button>';
+ }
+ const d=latest.state,step=STEP[latest.page]||7;
+ const title=PAGES.find(p=>p[0]===latest.page)[1];
+ return '<div class="section22"><h2>继续上次改造</h2><button onclick="moreDrafts()">全部项目 ›</button></div>'+
+ '<button class="resume22" data-zone="'+latest.id+'" onclick="resume22(this.dataset.zone)"><img alt="" src="'+PHOTOS[latest.zone==="bed"?"bed":STYLE_PHOTO[d.style].p]+'"><span><b>'+esc(latest.name)+' · '+STYLES[d.style].name+'</b><small>'+(d.confirmed?d.dims.w+' × '+d.dims.d+' cm · ':'')+title+' · '+step+'/7</small><i><em style="width:'+step/7*100+'%"></em></i></span>'+sym('arrow')+'</button>';
+}
+
+
+
+
+function ideaCover23(style,zone){
+ const override=zone==='bed'?{green:'greenBed',minimal:'bed'}[style]:null;
+ return PHOTOS[override||STYLE_PHOTO[style].p];
+}
+function galleryBody(){
+ const prior=last22();
+ const scoring=([style,z,title,w,d,b])=>prior?(prior.zone===z?5:0)+(prior.state.style===style?4:0)+(prior.state.budget>=b?2:0)+(prior.state.dims.w>=w?1:0):0;
+ const entries=gallery22.map((v,i)=>({v,i})).filter(e=>collection22==='all'||e.v[0]===collection22).sort((a,b)=>scoring(b.v)-scoring(a.v));
+ return entries.map(({v:[k,z,title,w,d,b],i})=>'<button class="idea22" onclick="inspectIdea('+i+')"><span><img decoding="async" fetchpriority="low" alt="'+STYLES[k].name+'" data-cover="'+ideaCover23(k,z)+'"><i>'+filters22[k]+'</i></span><b>'+title+'</b><small>'+w+' cm '+zoneName22(z)+' · 预算 ¥'+b+'</small></button>').join('');
+}
+function setCollection(button){
+ collection22=button.dataset.filter;
+ document.querySelectorAll('.filter22 button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ document.getElementById("ideas22").innerHTML=galleryBody();loadVisibleCovers();
+ button.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+function pageP01(){
+ const leaf='<svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M3 10 16 3l13 7v13l-13 7-13-7zM3 10l13 7 13-7M16 17v13M3 17l13 7 13-7M10 6l13 7"/></svg>';
+ return '<div class="studio22"><div class="cover22"><img fetchpriority="high" alt="阳光下的木质书桌" src="'+PHOTOS.wood+'">'+
+ '<header>'+leaf+'先摆为敬</header><div class="lead22"><h1>小空间，也能很顺手。</h1><p>按实际尺寸试摆，看看能多留多少空间。</p></div></div>'+
+ '<div class="paper22"><div class="entry22"><button onclick="openStart()">'+sym('camera',22)+'拍照开始改造</button><button onclick="openStart(true)">手填尺寸 '+sym('arrow',16)+'</button></div>'+
+ project22()+
+ '<div class="section22"><h2>想改造哪里？</h2></div><div class="zones22">'+['desk','bed'].map((z,i)=>'<button class="zonecard" data-zone="'+z+'" onclick="openStart(false,this.dataset.zone)"><img decoding="async" alt="" src="'+PHOTOS[i?'bed':'minimal']+'"><span>'+sym(z)+' '+zoneName22(z)+sym('arrow',16)+'</span></button>').join('')+'</div>'+
+ '<div class="section22"><h2>改造灵感</h2><small>'+(last22()?'按你的空间与偏好排序':'选个喜欢的风格试试')+'</small></div><div class="filter22">'+Object.entries(filters22).map(([k,t])=>'<button data-filter="'+k+'" aria-pressed="'+(k===collection22)+'" onclick="setCollection(this)">'+t+'</button>').join('')+'</div>'+
+ '<div id="ideas22">'+galleryBody()+'</div></div></div>';
+}
+function openStart(manual=false,zone=null,idea=null){
+ entryZone=zone||last22()?.zone||'desk';entryIdea=idea;
+ const dialog=openSheet('<div class="starter22"><p>选择要改造的区域</p><div class="start-zone">'+['desk','bed'].map(z=>'<button data-zone="'+z+'" onclick="switchEntry(this)" aria-pressed="'+(z===entryZone)+'">'+sym(z,25)+zoneName22(z)+'</button>').join('')+
+ '</div><label>项目名称<input class="textin" id="name23" maxlength="26"></label><p id="draft-tip"></p><input id="entry-file" hidden type="file" accept="image/*" onchange="launchEntry(this)"><input id="entry-camera" hidden type="file" capture="environment" accept="image/*" onchange="launchEntry(this)">'+
+ (manual?'':'<button class="btn sage" onclick="document.getElementById(\'entry-camera\').click()">'+sym('camera')+' 拍摄空间照片</button><button class="btn ghost" onclick="document.getElementById(\'entry-file\').click()">从相册选择</button>')+
+ '<button class="btn '+(manual?'sage':'ghost')+'" onclick="launchEntry(null)">手动填写尺寸</button></div>',idea==null?'开始改造':'试用「'+STYLES[gallery22[idea][0]].name+'」');
+ switchEntry(dialog.querySelector('[aria-pressed=true]'));
+}
+function switchEntry(button){
+ entryZone=button.dataset.zone;
+ const sheet=button.closest('dialog');
+ sheet.querySelectorAll('.start-zone button').forEach(b=>b.setAttribute('aria-pressed',b===button));
+ sheet.querySelector('#name23').placeholder=defaultName23(entryZone);sheet.querySelector('#draft-tip').textContent='每次新建独立保存，不会覆盖其他项目。';
+
+}
+var LS_KEY="xian-bai-wei-jing-lists-v23";
+function loadSaved(){
+  try{
+    var list=JSON.parse(localStorage.getItem(LS_KEY)||localStorage.getItem("xian-bai-wei-jing-lists-v1")||"[]");
+    return Array.isArray(list)?list:[];
+  }catch(e){return[];}
+}
+function toast(msg){
+  var t=document.getElementById("toast");if(!t)return;
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(t._timer);t._timer=setTimeout(function(){t.classList.remove("show");},1900);
+}
+
+// The home page and the project setup dialog work before the planner loads.
+let routeAfterLoad = null, plannerReady = false, plannerLoading = false;
+let styleReady = false, scriptReady = false;
+function onPlannerReady(){
+ if(!scriptReady||!styleReady||plannerReady)return;
+ plannerReady=true;
+ document.getElementById('first-paint').remove();
+ if(last22())activate23(last22());
+ renderLive();
+ const next=routeAfterLoad;routeAfterLoad=null;
+ document.getElementById('wait-for-planner').hidden=true;
+ if(next)next();
+}
+function plannerFailed(){
+ plannerLoading=false;
+ const tip=document.getElementById('wait-for-planner');
+ if(routeAfterLoad)tip.hidden=false;
+ tip.textContent='网络连接较慢，点此重新加载';
+}
+function loadPlanner(){
+ if(plannerLoading||plannerReady)return;
+ plannerLoading=true;
+ if(!styleReady&&!document.getElementById('planner-styles')){
+  const link=document.createElement('link');
+  link.id='planner-styles';link.rel='stylesheet';link.href='assets/planner-be3391d194.css';
+  link.onload=()=>{styleReady=true;onPlannerReady()};
+  link.onerror=()=>{link.remove();plannerFailed()};
+  document.head.append(link);
+ }
+ if(!scriptReady&&!document.getElementById('planner-script')){
+  const script=document.createElement('script');
+  script.id='planner-script';script.src='assets/planner-e36499a20f.js';script.async=true;
+  script.onload=()=>{scriptReady=true;onPlannerReady()};
+  script.onerror=()=>{script.remove();plannerFailed()};
+  document.body.append(script);
+ }
+}
+function withPlanner(action){
+ if(plannerReady)return action();
+ routeAfterLoad=action;
+ const tip=document.getElementById('wait-for-planner');
+ tip.textContent='正在加载空间规划工具…';
+ tip.hidden=false;loadPlanner();
+}
+function go(page){
+ if(page==='P01'&&!plannerReady){routeAfterLoad=null;document.getElementById('wait-for-planner').hidden=true;return}
+ return withPlanner(()=>goReady(page));
+}
+function resume22(id){return withPlanner(()=>resumeReady(id))}
+function moreDrafts(){tab23=0;go('P09')}
+function inspectIdea(i){return withPlanner(()=>ideaReady(i))}
+function restoreSaved(i){return withPlanner(()=>restoreReady(i))}
+function launchEntry(input){
+ if(input&&!input.files.length)return;
+ const name=document.getElementById('name23').value.trim()||defaultName23(entryZone);
+ document.getElementById('draft-tip').closest('dialog').close();
+ const zone=entryZone,idea=entryIdea;
+ withPlanner(()=>{entryZone=zone;entryIdea=idea;startReady(input,name)});
+}
+function loadVisibleCovers(){
+ const cards=document.querySelectorAll('img[data-cover]');
+ if(!cards.length)return;
+ const show=img=>{img.src=img.dataset.cover;img.removeAttribute('data-cover')};
+ if(!('IntersectionObserver' in window)){cards.forEach(show);return}
+ coverWatch.disconnect();cards.forEach(img=>coverWatch.observe(img));
+}
+const coverWatch='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries)if(isIntersecting&&target.dataset.cover){
+  coverWatch.unobserve(target);target.src=target.dataset.cover;target.removeAttribute('data-cover');
+ }
+},{root:document.getElementById('scroll'),rootMargin:'50px'}):null;
+
+function startHome(){
+loadJournal();
+var sc=document.getElementById("scroll");
+sc.innerHTML='<div class="page">'+pageP01()+'</div>';
+  sc.dataset.lastPage=S.page;
+  var scr=document.querySelector(".screen");if(scr){
+    scr.dataset.page=S.page;
+    scr.classList.toggle("glass-flow",["P02","P03","KEEP","P05","P06","P07","P08","P09"].includes(S.page));
+    scr.classList.toggle("immersive",S.page==="P01");
+  }
+  const tabButtons=document.querySelectorAll('.tabbar button');
+  if(!tabButtons[0].querySelector("svg")){
+   tabButtons[0].innerHTML=sym('home',18)+'首页';tabButtons[1].innerHTML=sym("plus",18)+"改造";tabButtons[2].innerHTML=sym("save",18)+"我的空间";
+  }
+  document.getElementById("tab-home").className=S.page==="P01"?"on":"";
+  document.getElementById("tab-mine").className=S.page==="P09"?"on":"";
+  var nav=document.getElementById("sidenav");
+  nav.innerHTML=PAGES.map(function(p){
+    return '<button class="'+(S.page===p[0]?"on":"")+'" onclick="go(\''+p[0]+'\')"><span class="no">'+(STEP[p[0]]||({P01:"⌂",P08:"✓",P09:"♡"})[p[0]])+'</span>'+p[1]+'</button>';
+  }).join("");
+  var cap=document.getElementById("livecap"),box=document.getElementById("liveplan"),con=document.getElementById("liveconcl");
+  if(!cap)return;
+  const heading=cap.previousElementSibling;
+  if(S.page==="P09"){if(heading)heading.textContent="我的空间";cap.textContent="当前浏览器中的项目与清单";box.innerHTML='<div class="guide22"><b>改造项目 · '+journal22.length+'</b>继续上次改造，或复制一份尝试另一种布局。<b>已有物品 · '+inventory23.length+'</b>在保留物品页可以直接复用。<b>历史清单 · '+loadSaved().length+'</b>打开副本后可以继续调整。</div>';con.className="liveconcl";con.textContent="清除浏览器数据会删除本机记录，请及时导出重要清单。";return}
+  if(heading)heading.textContent=S.page==="P01"?"开始之前":"当前方案俯视图";
+  if(S.page==="P01"){
+    cap.textContent="量好这三个尺寸，推荐更准确。";
+    box.innerHTML='<div class="guide22"><b>01　可用宽度</b>沿后沿量到两侧障碍之间。<b>02　可用深度</b>从后沿量到前沿，留出操作空间。<b>03　可用净高</b>量到上方最近的层板或吊柜。</div>';
+    con.className="liveconcl";con.textContent="桌上已有的物品可以固定，也可以交给系统重新摆放。";return;
+  }
+}
+startHome();loadVisibleCovers();
+requestAnimationFrame(()=>requestAnimationFrame(loadPlanner));setTimeout(loadPlanner,350);
+
+</script>
+</body>
+</html>

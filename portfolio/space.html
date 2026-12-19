@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先摆为敬 · 郑亦滨作品集</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="axon-case.css"><link rel="stylesheet" href="showcase.css"><link rel="icon" href="../assets/axon.svg" type="image/svg+xml"><script src="case-navigation.js" defer></script><script src="asset-preview.js" defer></script>
+  <script>
+    // Browsers give local files separate origins. Keep ordinary page entrances there.
+    if (/^https?:$/.test(location.protocol)) {
+      const transitions = document.createElement('style');
+      transitions.media = '(prefers-reduced-motion: no-preference)';
+      transitions.textContent = '@view-transition { navigation: auto; }';
+      document.head.append(transitions);
+    }
+  </script>
+</head><body><a class="skip" href="#main">跳到正文</a><header class="top"><a class="identity" href="../index.html#work" aria-label="AXON 作品集首页"><img class="axon-mark" src="../assets/axon.svg" width="32" height="32" alt=""><strong>AXON</strong></a><nav aria-label="站点导航"><a href="../index.html#work">作品集</a><a href="../index.html#about">关于我</a><a class="resume-link" href="../assets/yibin-zheng-ui.pdf" download="郑亦滨-UI设计实习生-工业设计.pdf" aria-label="下载郑亦滨的 UI 设计实习简历（PDF）">下载简历 <span aria-hidden="true">↗</span></a></nav></header>
+
+<main id="main" class="case space">
+  <section class="case-top">
+    <div class="case-copy" data-enter>
+      <a class="back" href="../index.html#work">← 作品目录</a>
+      <div class="project-id"><span>01 / 04</span>微信小程序　·　小空间改造</div>
+      <h1>先摆为敬</h1>
+      <p class="case-lead">加一个书架，桌面还够写字吗？把已有物品和新添的收纳放进同一张尺寸图，先试摆，再决定买什么。</p>
+      <p class="credit">尺寸规划与交互原型 · 支持拖放、锁定与方案比较</p>
+      <div class="case-actions">
+        <a class="cta" id="try-space" href="space-prototype.html">试一试摆位 <span class="arrow arrow-up-right" aria-hidden="true"></span></a>
+        <a class="textlink" href="#compare">看两套方案</a>
+      </div>
+    </div>
+    <div class="scene"><a href="assets/mini/space-home.png" aria-label="放大查看先摆为敬首页" data-preview="先摆为敬首页"><span class="showcase space-art" aria-hidden="true"><img class="setting" alt="" src="space-app/assets/wood-778b1d4c78.webp"><img class="device rear" alt="" src="assets/mini/space-compare.png"><img class="device front" alt="" src="assets/mini/space-home.png"></span><span class="magnify" aria-hidden="true">＋</span></a></div>
+  </section>
+  <nav class="case-nav" aria-label="先摆为敬章节"><a href="#constraints">改造条件</a><a href="#position">自由摆位</a><a href="#compare">方案对比</a><a class="index-return" href="../index.html#work" aria-label="返回作品目录">← <span>目录</span></a><span class="reading" aria-hidden="true"></span></nav>
+  <section class="chapter spread" id="constraints">
+    <div>
+      <h2>先给手臂留位置</h2>
+      <p>一张 120 × 60 厘米的桌子，能放下书架，也可能没地方摊开书。我把「前方留空」单独列出来，让人先决定要保留多深的操作区。</p>
+      <p>把现有物品放进布局，再填预算和收纳需求。比如要放 12 本书，平均书脊厚 2.5 厘米，至少就需要 30 厘米的净宽。</p>
+    </div>
+    <div class="screens">
+      <a href="assets/mini/space-need.png" data-preview="改造偏好"><img loading="lazy" src="assets/mini/space-need.png" alt="填写预算、书本数量与书脊厚度"></a>
+      <a href="assets/mini/space-plan.png" data-preview="尺寸布局"><img loading="lazy" src="assets/mini/space-plan.png" alt="尺寸图中标出物品占地和前方留空"></a>
+    </div>
+  </section>
+  <section class="chapter spread" id="position">
+    <div>
+      <h2>挪动一件，看看还剩多少空间</h2>
+      <p>尺寸图适合检查占地，但很难想象坐下来看到的样子。全屏摆位可以拖动物品、锁定位置，再切到实景试摆，看看桌面是否显得拥挤。</p>
+      <p>试摆只模拟占地和外观。安装孔位、电源走线和开门空间，仍要在现场核对。</p>
+    </div>
+    <div class="screens">
+      <a href="assets/mini/space-move.png" data-preview="全屏自由摆位"><img loading="lazy" src="assets/mini/space-move.png" alt="在俯视图中拖动和锁定收纳物品"></a>
+      <a href="assets/mini/space-trial.png" data-preview="实景试摆"><img loading="lazy" src="assets/mini/space-trial.png" alt="书桌上的实景试摆示意"></a>
+    </div>
+  </section>
+  <section class="chapter spread" id="compare">
+    <div>
+      <h2>少买一件，<wbr><span class="keep">桌面多留 9 厘米</span></h2>
+      <p>同一张示例书桌，方案 A 优先收纳，方案 B 优先留空。把两种摆法放在同一视角下，再比较前沿的可用深度和预估花费。</p>
+      <table><thead><tr><th>方案</th><th>前方留空</th><th>预估花费</th></tr></thead>
+      <tbody><tr><th scope="row">A 收纳优先</th><td>38 cm</td><td>¥253.89</td></tr><tr><th scope="row">B 留空优先</th><td>47 cm</td><td>¥124.89</td></tr></tbody></table>
+      <p>选定后，清单把已有物品和待采购物品分开。下次调整布局，还能从「我的空间」接着改。</p>
+      <a class="textlink" href="space-prototype.html">打开试摆原型 ↗</a>
+    </div>
+    <div class="screens">
+      <a href="assets/mini/space-compare.png" data-preview="方案对比"><img loading="lazy" src="assets/mini/space-compare.png" alt="收纳优先和留空优先两种摆法的示例对照"></a>
+      <a href="assets/mini/space-list.png" data-preview="采购清单"><img loading="lazy" src="assets/mini/space-list.png" alt="已有物品和待采购物品清单"></a>
+    </div>
+  </section>
+  <a class="next" href="coffee.html"><span><small>下一件作品　/　02</small>咖啡口味推荐</span><span aria-hidden="true">↗</span></a>
+
+</main><footer><span>郑亦滨 / YIBIN ZHENG</span><a href="#main">回到顶部 ↑</a></footer></body></html>
