@@ -6,9 +6,15 @@ body {
   font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
 }
 .top,footer { border-color:var(--line); background:#08080a; }
-.top .identity,.project-id span,.next small { font-family:Consolas,monospace; letter-spacing:.06em; }
+.project-id span,.next small { font-family:Consolas,monospace; letter-spacing:.06em; }
 .top .identity,.back { min-height:44px; }
-.axon-mark { flex:none; }
+.top .identity picture, .top .identity img { display:block; }
+.top .identity img { width:132px; height:auto; }
+@media(prefers-reduced-motion:no-preference) {
+  .top .identity picture { transition:transform .2s ease; transform-origin:left center; }
+  .top .identity:hover picture { transform:translateY(-2px); }
+  .top .identity:active picture { transform:scale(.97); }
+}
 .case { padding:0; color:var(--ink); background:var(--paper); }
 .case p { color:var(--muted); line-height:1.95; text-wrap:pretty; }
 .case .case-top,.case.wear .case-top,.spread {
@@ -152,8 +158,7 @@ body:has(.asset-preview[open]) { overflow:hidden; }
 @media(max-width:590px) {
  .top,.case-nav,footer { padding-inline:16px; }
  .top nav { gap:12px; }
- .top .identity { font-size:12px; gap:5px; }
- .top .axon-mark { width:26px; flex-basis:26px; }
+ .top .identity img { width:103px; }
  footer { font-size:11px; }
  .case-nav { gap:clamp(12px,4.5vw,22px); }
  .case-nav a { font-size:13px; min-height:52px; }
@@ -171,6 +176,9 @@ body:has(.asset-preview[open]) { overflow:hidden; }
  .screens a { width:47%; }
  .movie-board-grid p { font-size:13px; }
  .movie-board-grid strong { font-size:16px; }
+}
+@media(max-width:385px) {
+ .top .identity img { width:50px; }
 }
 @media(max-width:360px) {
  .case-nav .index-return span { display:none; }
