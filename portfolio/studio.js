@@ -252,7 +252,9 @@
     queueRail();
   }
   addEventListener('pageshow',event=>{
-    reset();
+    // A first load may finish after the visitor has already opened the index.
+    // Only a cached document carries over the outgoing page state.
+    if (event.persisted) reset();
     const restore=history.state?.workPosition;
     if (!home || !restore || (!event.persisted &&
         performance.getEntriesByType('navigation')[0]?.type!=='back_forward')) return;
