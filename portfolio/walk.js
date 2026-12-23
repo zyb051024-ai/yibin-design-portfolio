@@ -15,11 +15,26 @@
   const frame = document.querySelector('#walk-frame');
   const picture = frame.querySelector('img');
   let index = 0;
+  const phases = [['选口味',0],['调配方',3],['确认订单',5],['查订单',8]];
+  const jumps = phases.map(([name, step]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = name;
+    button.addEventListener('click', () => show(step));
+    document.getElementById('walk-phases').append(button);
+    return button;
+  });
+  function markPhase() {
+    const active = phases.findLastIndex(([,start]) => start <= index);
+    jumps.forEach((button,i) => button.setAttribute('aria-pressed', String(i === active)));
+  }
+  markPhase();
   function show(i) {
-    const direction = (i < index && i !== 0) || (index === 1 && i === 0) ? -1 : 1;
+    const direction = i < index ? -1 : 1;
     index = i;
+    markPhase();
     document.querySelector('.walk-meter').style.setProperty('--fraction', (i + 1) / steps.length);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!document.documentElement.hasAttribute('data-paused') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       picture.getAnimations().forEach(animation => animation.cancel());
       picture.animate([{ transform: 'translateX(' + direction*12 + '%)', opacity: .3 },
         { transform: 'none', opacity: 1 }], {duration:280, easing:'cubic-bezier(.2,.78,.25,1)'});

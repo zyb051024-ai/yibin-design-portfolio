@@ -24,9 +24,49 @@
   const zoom = preview.querySelector('[data-full-size]');
   const pages = preview.querySelector('.preview-pages');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let opener, gallery, index, swipe;
+  let opener, gallery, index, swipe, drag;
+  const cue = document.createElement('span');
+  cue.className = 'pan-cue';
+  cue.setAttribute('aria-hidden', 'true');
+  cue.textContent = 'DRAG';
+  cue.hidden = true;
+  preview.append(cue);
+  picture.draggable = false;
+  const motion = () => !reduced.matches && !document.documentElement.hasAttribute('data-paused');
+  const pannable = () => viewport.classList.contains('is-full-size') &&
+    (viewport.scrollHeight > viewport.clientHeight || viewport.scrollWidth > viewport.clientWidth);
+  function endPan() {
+    cue.hidden = true;
+    if (drag && viewport.hasPointerCapture(drag.id)) viewport.releasePointerCapture(drag.id);
+    viewport.classList.remove('dragging');
+    drag = null;
+  }
+  viewport.addEventListener('pointerdown', e => {
+    if (e.button || e.pointerType !== 'mouse' || e.target !== picture || !pannable()) return;
+    e.preventDefault();
+    cue.hidden = true;
+    drag = {id:e.pointerId, x:e.clientX+viewport.scrollLeft, y:e.clientY+viewport.scrollTop};
+    viewport.setPointerCapture(e.pointerId);
+    viewport.classList.add('dragging');
+  });
+  viewport.addEventListener('pointermove', e => {
+    if (drag && drag.id === e.pointerId) {
+      viewport.scrollTo({left:drag.x-e.clientX,top:drag.y-e.clientY,behavior:'instant'});
+      return;
+    }
+    cue.hidden = e.target !== picture || e.pointerType !== 'mouse' || !motion() || !pannable();
+    if (cue.hidden) return;
+    const rect = preview.getBoundingClientRect();
+    const x = Math.min(rect.width-72, e.clientX-rect.left+18);
+    const y = Math.min(rect.height-40, e.clientY-rect.top+16);
+    cue.style.transform = 'translate3d('+x+'px,'+y+'px,0)';
+  });
+  viewport.addEventListener('pointerleave', () => { cue.hidden = true; });
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) viewport.addEventListener(type, endPan);
+  reduced.addEventListener('change',endPan);
 
   function display(delta = 0) {
+    endPan();
     index = (index + delta + gallery.length) % gallery.length;
     const link = gallery[index];
     viewport.classList.remove('is-full-size');
@@ -39,7 +79,7 @@
     pages.hidden = gallery.length === 1;
     pages.querySelector('output').textContent = (index + 1) + ' / ' + gallery.length;
     viewport.scrollTo({top:0,left:0,behavior:'instant'});
-    if (delta && !reduced.matches) {
+    if (delta && motion()) {
       picture.getAnimations().forEach(animation => animation.cancel());
       picture.animate([{opacity:.35,transform:'translateX('+delta * 18+'px)'},{opacity:1,transform:'none'}],
         {duration:235,easing:'ease-out'});
@@ -50,7 +90,7 @@
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     opener = link;
-    const group = link.closest('.movie-board-grid, .gallery, .screens');
+    const group = link.closest('[data-gallery], .movie-board-grid, .gallery, .screens');
     gallery = group ? [...group.querySelectorAll('a[data-preview]')] : [link];
     index = gallery.indexOf(link);
     display();
@@ -79,6 +119,7 @@
   }, {passive:true});
   picture.addEventListener('load', () => { zoom.disabled = false; });
   zoom.addEventListener('click', () => {
+    endPan();
     const bounds = viewport.getBoundingClientRect();
     const image = picture.getBoundingClientRect();
     const centerX = bounds.left + viewport.clientWidth / 2;
@@ -92,7 +133,12 @@
     zoom.textContent = fullSize ? '适合窗口' : '查看原尺寸';
   });
   preview.addEventListener('close', () => {
+    endPan();
     picture.removeAttribute('src');
+    if (opener?.closest('[data-picker]')) {
+      opener = gallery[index];
+      opener.dispatchEvent(new Event('previewselect'));
+    }
     opener?.focus({preventScroll:true});
   });
 })();

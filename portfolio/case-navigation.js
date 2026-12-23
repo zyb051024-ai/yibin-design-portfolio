@@ -31,5 +31,28 @@
   addEventListener('resize', queue);
   addEventListener('load', queue);
   if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
+  // Animate each chapter once, preserving the native scroll and every anchor.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window && Element.prototype.animate) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        reveal.unobserve(target);
+        if (reduced.matches || document.documentElement.hasAttribute('data-paused') || target.contains(document.activeElement)) continue;
+        const media = target.matches('img,video,figure,.scene,.screens,.board,.picker') ||
+          target.querySelector('img,video');
+        const frames = [
+          { opacity:.1, translate:media ? '0 36px' : '0 21px' },
+          { opacity:1, translate:'0 0' }
+        ];
+        target.animate(frames, {
+          duration:media ? 760 : 570, delay:media ? 65 : 0,
+          easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'
+        });
+      }
+    });
+    document.querySelectorAll('.chapter > :is(div,figure,h2,p,video,a,ul,ol),.case .next > span')
+      .forEach(node => reveal.observe(node));
+  }
   update();
 })();

@@ -2,6 +2,7 @@
   const mobile = matchMedia('(max-width: 760px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let canvas = document.querySelector('#bg');
+  let stopCurrent = null;
   const tau = Math.PI * 2;
 
   function randomSource() {
@@ -24,7 +25,7 @@
     context.globalCompositeOperation = 'lighter';
     const random = randomSource();
     const radius = Math.min(width * .42, height * .42);
-    for (let i = 0; i < 24000; i++) {
+    for (let i = 0; i < 48000; i++) {
       const t = random() * tau;
       const a = random() * tau;
       const ring = .32 + .042 * Math.sin(2 * t + .7) + .035 * Math.cos(3 * t - 1.3);
@@ -35,9 +36,9 @@
       const z = tube * Math.sin(a);
       const size = (random() * .9 + .35) * Math.min(radius / 225, 1);
       const sparkle = random() > .987;
-      context.fillStyle = sparkle ? '#a98afa90' : `rgba(220,224,233,${.018 + random() * .13})`;
-      context.fillRect(width * .53 + (x * .95 + y * .15 - z * .26) * radius * 2.35,
-        height * (mobile.matches ? .43 : .50) + (x * -.21 + y * .87 + z * .42) * radius * 2.35,
+      context.fillStyle = sparkle ? '#c1a4ffce' : `rgba(212,206,244,${.032 + random() * .20})`;
+      context.fillRect(width * .5 + (x * .95 + y * .15 - z * .26) * radius * 2.35,
+        height * .49 + (x * -.21 + y * .87 + z * .42) * radius * 2.35,
         size, size);
     }
   }
@@ -166,7 +167,7 @@
           vec2 rotated = mat2(cos(angle), -sin(angle), sin(angle), cos(angle)) * p + .5;
           float cap = texture2D(sprite, rotated).r;
           float gray = mix(0., .2, particle.x);
-          vec3 color = mix(vec3(gray), vec3(.6, .45, 1.), pow(particle.z, 100.));
+          vec3 color = mix(vec3(gray) * vec3(1.12, 1.04, 1.42), vec3(.68, .51, 1.), pow(particle.z, 55.));
           float glint = .5 + (.4 + sin(clockTime * 4. + particle.y * 20.)) * pow(particle.z, 10.) * 2.5;
           vec3 soft = mix(color * (1. - (1. - 2. * cap) * (1. - color)),
             color + (2. * cap - 1.) * (sqrt(color) - color), step(.5, cap));
@@ -200,18 +201,22 @@
     const viewProjection = new THREE.Matrix4();
     camera.position.copy(base);
     const sculpture = new THREE.Group();
-    sculpture.position.set(.343, .16, -1);
+    sculpture.position.set(.36, .02, -1);
     sculpture.rotation.set(...[-28.4, 390, 4.92].map(THREE.MathUtils.degToRad));
-    sculpture.scale.set(5, 5, 6);
+    const resting = sculpture.rotation.clone();
+    sculpture.scale.set(4.65, 4.65, 5.6);
     sculpture.updateMatrixWorld();
     scene.add(sculpture);
 
     let cloud, now = 0, lastFrame = 0, lastSplat = -Infinity;
-    let width, height, pointer, previous, pointerTime, raf;
+    let width, height, pointer, previous, pointerTime, raf, left, top;
     const originalCanvas = canvas;
     const checked = new WeakSet();
 
     function resize() {
+      const bounds = canvas.parentElement.getBoundingClientRect();
+      left = bounds.left;
+      top = bounds.top + window.scrollY;
       width = Math.max(1, canvas.clientWidth);
       height = Math.max(1, canvas.clientHeight);
       const dpr = Math.min(devicePixelRatio, 2);
@@ -222,7 +227,7 @@
         requestAnimationFrame(() => renderer.render(scene, camera));
       }
       camera.aspect = width / height;
-      camera.zoom = Math.min(1, camera.aspect / .85);
+      camera.zoom = .90 * Math.min(1, camera.aspect / 1.06);
       camera.updateProjectionMatrix();
       fluid.resize(width, height);
       cloud.points.material.uniforms.dpi.value = dpr;
@@ -233,7 +238,7 @@
         sculpture.remove(cloud.points);
         cloud.dispose();
       }
-      cloud = makeCloud(mobile.matches ? 128 : 512, passes);
+      cloud = makeCloud(mobile.matches ? 192 : 384, passes);
       sculpture.add(cloud.points);
       now = 0;
       resize();
@@ -241,7 +246,13 @@
 
     function onPointer(event) {
       if (event.isPrimary === false) return;
-      pointer = { x: event.clientX, y: event.clientY };
+      const x = event.clientX - left, y = event.pageY - top;
+      if (x < 0 || x > width || y < 0 || y > height) {
+        previous = pointer = null;
+        target.copy(base);
+        return;
+      }
+      pointer = { x, y };
       if (!previous || event.type === 'pointerdown') previous = pointer;
       pointerTime = performance.now();
     }
@@ -274,7 +285,13 @@
           previous = pointer;
         }
       }
-      camera.position.lerp(target, .05);
+      // Turn the 3D particle field as the visitor scrolls. Keep the fluid simulation in sync.
+      const scroll = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+      sculpture.rotation.x = resting.x + .12 * Math.sin(now * .46) - scroll * .32;
+      sculpture.rotation.y = resting.y + .14 * Math.sin(now * .35);
+      sculpture.rotation.z = resting.z + .16 * Math.sin(now * .32) + scroll * .66;
+      sculpture.updateMatrixWorld();
+      camera.position.lerp(target, 1 - Math.pow(.95, hz));
       camera.lookAt(0, 0, 0);
       camera.updateMatrixWorld();
       viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
@@ -305,7 +322,7 @@
     }
 
     function onVisibility() {
-      if (document.hidden || document.documentElement.hasAttribute('data-paused')) {
+      if (document.hidden || document.documentElement.matches('[data-paused],[data-away]')) {
         cancelAnimationFrame(raf);
         raf = 0;
       } else if (!raf) {
@@ -316,6 +333,7 @@
 
     function stopGpu() {
       if (canvas !== originalCanvas) return;
+      stopCurrent = null;
       originalCanvas.removeEventListener('webglcontextlost', stopGpu);
       cancelAnimationFrame(raf);
       removeEventListener('resize', resize);
@@ -342,6 +360,7 @@
       return true;
     }
     canvas.dataset.renderer = 'gpu';
+    stopCurrent = stopGpu;
     onVisibility();
     return true;
   }
@@ -356,11 +375,26 @@
     addEventListener('resize', drawFallback);
   }
 
-  reduced.addEventListener('change', () => location.reload());
-  try {
-    if (reduced.matches || !window.THREE || !window.AxonFields || !startGpu()) useFallback();
-  } catch (error) {
-    console.warn('WebGL unavailable', error);
-    if (canvas.dataset.renderer !== 'static') useFallback();
+  function initialize() {
+    try {
+      if (reduced.matches || !window.THREE || !window.AxonFields || !startGpu()) useFallback();
+    } catch (error) {
+      console.warn('WebGL unavailable', error);
+      if (canvas.dataset.renderer !== 'static') useFallback();
+    }
   }
+  // A 2D canvas cannot be reused for WebGL. Swap just the canvas, keeping scroll and focus.
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      stopCurrent?.();
+    } else if (canvas.dataset.renderer === 'static') {
+      removeEventListener('resize', drawFallback);
+      const fresh = canvas.cloneNode(false);
+      fresh.removeAttribute('data-renderer');
+      canvas.replaceWith(fresh);
+      canvas = fresh;
+      initialize();
+    }
+  });
+  initialize();
 })();

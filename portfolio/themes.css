@@ -1,0 +1,49 @@
+/* Colours sampled from the twelve projects, ordered as in the index. */
+html[data-project="space"] body {
+  --accent:#355533; --accent-ink:#355533; --paper:#f7f5ed; --surface:#edece0;
+  --ink:#1d3023; --muted:#495946; --wash:#e0e7d1; --point:#b9d39c;
+}
+html[data-project="nachiyue"] body {
+  --accent:#006182; --accent-ink:#006182; --paper:#f0faff; --surface:#dfF3FB;
+  --ink:#092f43; --muted:#395667; --wash:#ccf2ff; --point:#76d7ff;
+}
+html[data-project="movie"] body {
+  --accent:#aac3ff; --accent-ink:#aac3ff; --paper:#0a101e; --surface:#101a2e;
+  --ink:#f5f7ff; --muted:#b8c6dd; --wash:#192e52; --point:#98b6ff;
+}
+html[data-project="coffee"] body {
+  --accent:#7b412c; --accent-ink:#7b412c; --paper:#fbf5ed; --surface:#f3e7da;
+  --ink:#37251f; --muted:#655044; --wash:#ecd2bd; --point:#efc7aa;
+}
+html[data-project="wear"] body {
+  --accent:#504ba0; --accent-ink:#504ba0; --paper:#f5f5ff; --surface:#e9eafb;
+  --ink:#202442; --muted:#555876; --wash:#d9dafc; --point:#c1bafa;
+}
+html[data-project="sky-post"] body {
+  --accent:#ffda72; --accent-ink:#ffda72; --paper:#0c1b36; --surface:#142846;
+  --ink:#fff9e5; --muted:#c3d5ed; --wash:#234a73; --point:#ffdc78;
+}
+html[data-project="anniversary"] body {
+  --accent:#ffaaa4; --accent-ink:#ffaaa4; --paper:#180c10; --surface:#251117;
+  --ink:#fff6ed; --muted:#dfc1c2; --wash:#511724; --point:#ff9a97;
+}
+html[data-project="sheyi"] body {
+  --accent:#ebc6a2; --accent-ink:#ebc6a2; --paper:#141212; --surface:#211c1b;
+  --ink:#faf2e6; --muted:#d5c5ba; --wash:#402322; --point:#eac9a2;
+}
+html[data-project="niufit"] body {
+  --accent:#ffa691; --accent-ink:#ffa691; --paper:#190f10; --surface:#281315;
+  --ink:#fff5ee; --muted:#e4c2bf; --wash:#601814; --point:#ff907c;
+}
+html[data-project="zhejiaren"] body {
+  --accent:#c8ed6a; --accent-ink:#c8ed6a; --paper:#11150e; --surface:#1c2416;
+  --ink:#f5fae8; --muted:#c1cfb3; --wash:#32451a; --point:#c6e66d;
+}
+html[data-project="fold"] body {
+  --accent:#785030; --accent-ink:#785030; --paper:#faf7f3; --surface:#f0eae0;
+  --ink:#312820; --muted:#65594e; --wash:#eadbc9; --point:#e7c2a1;
+}
+html[data-project="lumina"] body {
+  --accent:#ffd099; --accent-ink:#ffd099; --paper:#14111e; --surface:#20192b;
+  --ink:#fff4e5; --muted:#d7c6ce; --wash:#55324a; --point:#ffca88;
+}
