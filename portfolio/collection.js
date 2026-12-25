@@ -22,7 +22,7 @@ for (const set of document.querySelectorAll('[data-picker]')) {
       plate.hidden = index !== i;
       buttons[i].setAttribute('aria-pressed', String(i === index));
     });
-    if (updateURL) history.replaceState(null, '', '#' + keys[index]);
+    if (updateURL) history.replaceState(history.state, '', '#' + keys[index]);
   }
 
   function restore() {

@@ -1,0 +1,121 @@
+/* Each project keeps its own paper, ink and accent. */
+html[data-project] .case-top::before { content:none; }
+html[data-project] .case .case-top { background:var(--paper); position:relative; }
+html[data-project] .top {border-bottom:0;min-height:clamp(68px,9svh,92px);}
+html[data-project] .top .identity img { width:112px; }
+html[data-project] .top .resume-link { background:none;border:0;padding-inline:0; }
+html[data-project] .top .resume-link:is(:hover,:focus-visible){ color:var(--ink); }
+html[data-project] .case .case-top .project-id { margin:clamp(24px,5vh,60px) 0 22px; font-size:14px; font-weight:500; }
+.case-top .project-id span {font:13px/1.4 Consolas,monospace;}
+.case-top .back { display:inline-flex;align-items:center;color:var(--muted);font-size:14px; }
+.case-top .back:is(:hover,:focus-visible) { color:var(--accent); }
+html[data-project] .case h1 { font-size:clamp(48px,5.58vw,106px);font-weight:650; letter-spacing:-.065em; line-height:1.15; margin:0 0 .38em; }
+html:is([data-project=anniversary],[data-project=coffee],[data-project=fold],[data-project=zhejiaren]) .case h1 {font-size:clamp(42px,4.85vw,89px);}
+html[data-project] .case h1::after { content:"";display:inline-block; vertical-align:top; width:.35em;height:.35em;margin:.09em .01em 0 .14em;background:var(--accent);mask:url("data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M32%200C34%2024%2040%2030%2064%2032C40%2034%2034%2040%2032%2064C30%2040%2024%2034%200%2032C24%2030%2030%2024%2032%200%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat; }
+.case-top .case-lead { font-size:clamp(16px,1.28vw,22px);max-width:25em;line-height:1.8; }
+.case .credit { font-size:14px; }
+html[data-project] .case .cta { padding:13px 20px;min-height:48px;border-radius:3px;font-size:15px;line-height:1.4; }
+html[data-project] .scene > a,html[data-project] .scene .showcase { border-radius:3px; }
+html[data-project] .case-nav { background:var(--paper); }
+html[data-project] .chapter h2::before { font-family:Consolas,monospace;letter-spacing:.12em;font-size:13px; }
+html[data-project] .chapter h2 { letter-spacing:-.045em; }
+html[data-project] .case .next { display:flex;align-items:center;gap:clamp(16px,3.5vw,66px);padding-block:clamp(45px,6vw,118px);font-size:clamp(32px,4.1vw,80px);letter-spacing:-.06em;font-weight:550; }
+.case .next .next-art { display:block;flex:none;width:clamp(148px,23vw,380px);height:auto;aspect-ratio:1.54;object-fit:cover; border-radius:2px; }
+.case .next span:nth-child(2){ margin-right:auto; }
+.case .next small {letter-spacing:.05em; }
+@media(min-width:881px) {
+ html[data-project] .case .case-top {min-height:calc(100svh - clamp(68px,9svh,92px) - 61px);padding-block:clamp(28px,4.3svh,80px) clamp(38px,6svh,108px); gap:clamp(38px,4.6vw,120px);}
+ html[data-project] .case .case-top .scene {align-self:center;}
+ .case .case-top .scene .showcase {aspect-ratio:1.395;}
+ html[data-project] .case .case-top .scene a:not(:has(.showcase)) img {max-height:min(66svh,760px);}
+ html[data-project] .case .case-top .scene a:not(:has(.showcase)) {overflow:hidden;}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html:not([data-paused]) .case-top .back:hover {transform:translateX(-4px);}
+ .next-art {transition:transform .5s var(--glide);}
+ html:not([data-paused]) .next:is(:hover,:focus-visible) .next-art {transform:scale(1.025) rotate(-2deg);}
+}
+@media(max-width:880px){
+ html[data-project] .case .case-top {gap:28px; padding-block:20px 44px;}
+ html[data-project] .case .case-top .project-id {margin:16px 0;font-size:13px;}
+ html[data-project] .case .case-lead {max-width:36em;}
+ html[data-project] .case h1,html:is([data-project=anniversary],[data-project=coffee],[data-project=fold],[data-project=zhejiaren]) .case h1 {font-size:clamp(36px,9.9vw,62px);}
+ html[data-project] .top .identity img {width:96px;}
+}
+@media(max-width:590px) {
+ html[data-project] .case .case-top {padding-block:6px 32px;gap:22px;}
+ html[data-project] .case .case-top .project-id {margin:14px 0;font-size:12px;letter-spacing:0;}
+ .case .case-top .case-lead {margin-bottom:12px;}
+ .case .credit {margin-bottom:18px;}
+ html[data-project] .case .cta {font-size:14px;padding:10px 14px;}
+ html[data-project] .case .next {gap:14px;font-size:clamp(20px,5.5vw,32px); padding-block:32px; }
+ .case .next .next-art {width:27%;}
+ .case .next small {font-size:12px;margin-bottom:6px;}
+ .next>span:last-child {font-size:22px;}
+}
+@media(max-width:385px){ html[data-project] .top .identity img {width:42px} }
+/* Keep the full portrait film and playback controls in view. */
+html[data-project=movie] #demo video {
+  width:min(100%,422px,34svh); height:auto; aspect-ratio:422/870;
+  margin:24px auto 0; object-fit:contain; background:#0b101b;
+}
+
+.case .chapter .board img {height:auto; object-fit:contain;}
+@media (min-width:781px) {
+  html[data-project=movie] #demo {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);
+    grid-template-rows:auto 1fr; column-gap:6vw;
+    padding-block:clamp(30px,6svh,88px);
+  }
+  html[data-project=movie] #demo h2 {margin-top:clamp(30px,7svh,120px)}
+  html[data-project=movie] #demo video {
+    grid-column:2; grid-row:1/3; margin:0 auto; align-self:start;
+  }
+}
+@media (max-width:780px) {
+  html[data-project=movie] #demo {padding-block:36px;}
+  html[data-project=movie] #demo video {width:min(100%,calc((100svh - 310px) * .485 + 0px));min-width:min(165px,100%);}
+}
+@media (max-width:780px) and (max-height:670px) {
+  html[data-project=movie] #demo {padding-top:19px;}
+  html[data-project=movie] #demo h2 {margin:0 0 8px;}
+  html[data-project=movie] #demo p {margin:6px 0;}
+  html[data-project=movie] #demo video {margin-top:14px;}
+}
+
+/* Keep the part played in the project separate from limitations and attribution. */
+html[data-project] .case .credit {
+ display:flex;gap:12px; align-items:baseline;max-width:36em;
+ color:var(--ink);line-height:1.7; margin:0 0 24px; text-wrap:pretty;
+}
+.case .credit strong { flex:none;color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.02em; }
+.case .credit span { padding-left:12px; border-left:1px solid color-mix(in srgb,var(--accent) 38%,transparent); }
+html[data-project] .case .credit:has(+.project-note) {margin-bottom:10px;}
+html[data-project] .case .project-note {color:var(--muted);font-size:13px;line-height:1.75;max-width:34em;margin:0 0 23px;}
+html[data-project] .case-nav .reading {background:var(--accent);opacity:1;}
+html[data-project] .case .project-id span { color:var(--accent); }
+html[data-project] .case .next :is(small,span:last-child) { color:var(--next-accent,var(--accent)); }
+html[data-project] .case .next:focus-visible {outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference) {
+ html[data-project]:not([data-paused]) .case-top .credit {animation:settle-in .4s var(--glide) 95ms backwards}
+ html[data-project]:not([data-paused]) .case .next {transition:color .28s,background .32s}
+ html[data-project]:not([data-paused]) .case .next:is(:hover,:focus-visible) {
+   background:color-mix(in srgb,var(--next-accent,var(--accent)) 9%,var(--surface));
+ }
+}
+@media(max-width:590px){
+ html[data-project] .case .credit{font-size:13px;gap:9px;margin-bottom:18px}
+ .case .credit span{padding-left:9px}
+ html[data-project] .case .project-note {margin-bottom:16px;}
+ #walk-phases button:not([aria-pressed=true]){background:none;color:var(--muted);}
+ #walk-phases button { min-height:44px; }
+ .walk-controls button { min-height:44px; }
+}
+
+@media (max-width:590px){
+ html[data-project] .case-nav a {min-width:44px;justify-content:center}
+ html[data-project] .case-nav .index-return,html[data-project] .case-nav .chapter-index {width:44px; min-width:44px;min-height:44px;justify-content:center;}
+}
+@media (max-width:348px){
+ html[data-project] .case-nav {gap:4px;padding-inline:6px;}
+}

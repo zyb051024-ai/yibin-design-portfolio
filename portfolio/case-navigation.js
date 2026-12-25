@@ -42,11 +42,11 @@
         const media = target.matches('img,video,figure,.scene,.screens,.board,.picker') ||
           target.querySelector('img,video');
         const frames = [
-          { opacity:.1, translate:media ? '0 36px' : '0 21px' },
+          { opacity:.1, translate:media ? '0 18px' : '0 10px' },
           { opacity:1, translate:'0 0' }
         ];
         target.animate(frames, {
-          duration:media ? 760 : 570, delay:media ? 65 : 0,
+          duration:media ? 460 : 380, delay:media ? 40 : 0,
           easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'
         });
       }

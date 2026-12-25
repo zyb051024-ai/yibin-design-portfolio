@@ -20,8 +20,9 @@ a,button,svg { transition:color .2s,background-color .2s,border-color .2s,transf
 :focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
 ::selection { background:var(--accent); color:#14121b; }
 .wrap { width:min(100% - var(--edge) * 2,1440px); margin-inline:auto; }
-.skip { position:fixed; z-index:10; top:12px; left:12px; background:#fff; color:black; padding:10px 20px; transform:translateY(-160%); }
-.skip:focus { transform:none; }
+.skip { position:fixed; z-index:100; top:12px; left:12px; background:#fff; color:black; padding:10px 20px; transform:translateY(-160%); }
+.skip:focus { transform:none; border-radius:5px; }
+#work:focus { outline:none; }
 .nav { position:sticky; top:0; z-index:6; background:var(--paper); }
 .nav.scrolled { box-shadow:0 1px var(--border); }
 .bar { height:var(--bar); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
@@ -92,7 +93,7 @@ h1 span { display:block; margin:.04em 0 0 .04em; font:italic .80em/1.16 "Times N
 .card-heading span { font-size:14px; color:var(--mist); }
 .card-heading svg { margin-left:auto; width:26px; height:26px; }
 .portfolio-card p { color:var(--mist); font-size:clamp(15px,1.15vw,19px); line-height:1.75; }
-.portfolio-card:is(:hover,:focus-visible) { transform:translateY(-2px); }
+
 .portfolio-card:hover .card-heading svg,.email:hover svg { color:var(--accent); transform:translate(3px,-3px); }
 .sky-play { position:absolute; top:14px; right:14px; min-height:44px; padding:0 14px; gap:6px; border-radius:30px; font-size:14px; background:#0d182bea; color:white; }
 .sky-play:hover { background:white; color:black; }

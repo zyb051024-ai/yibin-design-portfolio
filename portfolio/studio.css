@@ -130,15 +130,8 @@ html:has(dialog[open]) dialog { overscroll-behavior:contain; }
 .portfolio-card .art::after { content:""; position:absolute; inset:0; border-radius:inherit; border:1px solid var(--project-color); opacity:0; pointer-events:none; }
 .portfolio-card:is(:hover,:focus-visible) .art::after { opacity:1; }
 .entry .portfolio-card:is(:hover,:focus-visible) .card-heading h3 { color:var(--project-color); }
-.entry .portfolio-card:is(:hover,:focus-visible) .card-heading svg { background:var(--project-color); color:#121218; border-color:transparent; transform:translateY(-2px); }
-.entry .portfolio-card:is(:hover,:focus-visible) .card-index::after { transform:scaleX(1.18); }
-.card-meta span { transition:transform .4s var(--glide),border-color .3s; }
-.card-meta span:nth-child(2) { transition-delay:45ms; }
-.card-meta span:nth-child(3) { transition-delay:90ms; }
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  html:not([data-paused]) .portfolio-card:is(:hover,:focus-visible) .card-meta span { transform:translateY(-3px); border-color:color-mix(in srgb,var(--project-color) 50%,transparent); }
-}
-.card-index::after,.portfolio-card .art::after { transition:transform .4s var(--glide),opacity .3s; }
+.entry .portfolio-card:is(:hover,:focus-visible) .card-heading svg { background:var(--project-color); color:#121218; border-color:transparent; }
+.portfolio-card .art::after { transition:opacity .3s; }
 .entry { scroll-margin-block:96px; }
 .page-progress { background:linear-gradient(90deg,#a58bf6,#e8e2ff); }
 .nav-tools,.index-trigger { min-width:0; }

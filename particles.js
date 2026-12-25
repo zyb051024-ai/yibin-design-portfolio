@@ -18,7 +18,7 @@
     if (!context) return;
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
-    const dpr = Math.min(devicePixelRatio, 2);
+    const dpr = Math.min(devicePixelRatio, 1.65);
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     context.scale(dpr, dpr);
@@ -136,18 +136,21 @@
     geometry.setAttribute('position', new THREE.BufferAttribute(lookup, 3));
     geometry.setAttribute('random', new THREE.BufferAttribute(randoms, 4));
     const material = new THREE.ShaderMaterial({
-      uniforms: { pointsTexture: { value: origin }, sprite: { value: matcap() }, clockTime: { value: 0 }, dpi: { value: 1 } },
+      uniforms: { pointsTexture: { value: origin }, sprite: { value: matcap() }, clockTime: { value: 0 }, dpi: { value: 1 }, scatter: { value: 0 } },
       transparent: true, blending: THREE.AdditiveBlending, depthTest: true, depthWrite: false,
       vertexShader: `
         attribute vec4 random;
         uniform sampler2D pointsTexture;
-        uniform float dpi;
+        uniform float dpi, scatter;
         varying vec4 particle;
         varying float pointScale;
         void main() {
           particle = random;
           vec3 p = texture2D(pointsTexture, position.xy).xyz;
-          p *= mix(1., 1.5, pow(random.y, 150.));
+          p *= mix(1., 1.5, pow(random.y, 32.));
+          // Scatter only the rendered positions so scrolling back recovers the fluid field.
+          p *= 1. + scatter * (.22 + random.x * .45);
+          p += scatter * scatter * (random.yzw - .5) * .54;
           vec4 view = modelViewMatrix * vec4(p, 1.);
           float distanceToEye = max(.1, -view.z);
           pointScale = smoothstep(3., 15., distanceToEye) * mix(.5, 1., random.z);
@@ -167,7 +170,7 @@
           vec2 rotated = mat2(cos(angle), -sin(angle), sin(angle), cos(angle)) * p + .5;
           float cap = texture2D(sprite, rotated).r;
           float gray = mix(0., .2, particle.x);
-          vec3 color = mix(vec3(gray) * vec3(1.12, 1.04, 1.42), vec3(.68, .51, 1.), pow(particle.z, 55.));
+          vec3 color = mix(vec3(gray) * vec3(1.24, 1.12, 1.64), vec3(.72, .6, 1.), pow(particle.z, 55.));
           float glint = .5 + (.4 + sin(clockTime * 4. + particle.y * 20.)) * pow(particle.z, 10.) * 2.5;
           vec3 soft = mix(color * (1. - (1. - 2. * cap) * (1. - color)),
             color + (2. * cap - 1.) * (sqrt(color) - color), step(.5, cap));
@@ -202,9 +205,9 @@
     camera.position.copy(base);
     const sculpture = new THREE.Group();
     sculpture.position.set(.36, .02, -1);
-    sculpture.rotation.set(...[-28.4, 390, 4.92].map(THREE.MathUtils.degToRad));
+    sculpture.rotation.set(...[-32, 380, -14].map(THREE.MathUtils.degToRad));
     const resting = sculpture.rotation.clone();
-    sculpture.scale.set(4.65, 4.65, 5.6);
+    sculpture.scale.set(5.25, 4.5, 5.6);
     sculpture.updateMatrixWorld();
     scene.add(sculpture);
 
@@ -219,7 +222,7 @@
       top = bounds.top + window.scrollY;
       width = Math.max(1, canvas.clientWidth);
       height = Math.max(1, canvas.clientHeight);
-      const dpr = Math.min(devicePixelRatio, 2);
+      const dpr = Math.min(devicePixelRatio, 1.65);
       renderer.setRenderTarget(null);
       renderer.setPixelRatio(dpr);
       renderer.setSize(width, height, false);
@@ -227,7 +230,7 @@
         requestAnimationFrame(() => renderer.render(scene, camera));
       }
       camera.aspect = width / height;
-      camera.zoom = .90 * Math.min(1, camera.aspect / 1.06);
+      camera.zoom = 1.01 * Math.min(1, camera.aspect / 1.06);
       camera.updateProjectionMatrix();
       fluid.resize(width, height);
       cloud.points.material.uniforms.dpi.value = dpr;
@@ -286,7 +289,10 @@
         }
       }
       // Turn the 3D particle field as the visitor scrolls. Keep the fluid simulation in sync.
-      const scroll = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+      const scroll = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)));
+      cloud.points.material.uniforms.scatter.value = scroll * (2 - scroll);
+      sculpture.position.x = -.65 * scroll;
+      sculpture.position.y = -.44 * scroll;
       sculpture.rotation.x = resting.x + .12 * Math.sin(now * .46) - scroll * .32;
       sculpture.rotation.y = resting.y + .14 * Math.sin(now * .35);
       sculpture.rotation.z = resting.z + .16 * Math.sin(now * .32) + scroll * .66;
